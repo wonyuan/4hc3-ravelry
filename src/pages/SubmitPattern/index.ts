@@ -1,0 +1,1 @@
+export { SubmitPattern } from './SubmitPattern';

@@ -11,6 +11,7 @@ import '@mantine/dropzone/styles.css';
 import '@mantine/notifications/styles.css';
 
 import { router } from '@/routes/router';
+import { SessionProvider } from '@/session/SessionProvider';
 import { theme } from '@/theme';
 
 createRoot(document.getElementById('root')!).render(
@@ -18,7 +19,9 @@ createRoot(document.getElementById('root')!).render(
     <MantineProvider theme={theme}>
       <ModalsProvider>
         <Notifications />
-        <RouterProvider router={router} />
+        <SessionProvider>
+          <RouterProvider router={router} />
+        </SessionProvider>
       </ModalsProvider>
     </MantineProvider>
   </StrictMode>,

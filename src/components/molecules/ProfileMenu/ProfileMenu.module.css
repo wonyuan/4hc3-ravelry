@@ -1,0 +1,9 @@
+.trigger {
+  padding: 4px 8px 4px 4px;
+  border-radius: var(--mantine-radius-xl);
+  color: light-dark(var(--mantine-color-gray-7), var(--mantine-color-dark-0));
+
+  @mixin hover {
+    background-color: light-dark(var(--mantine-color-gray-0), var(--mantine-color-dark-6));
+  }
+}

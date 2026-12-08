@@ -1,6 +1,19 @@
+import { AppShell, Container } from '@mantine/core';
 import { Outlet } from 'react-router';
 
-// Shared layout for signed-in pages (header/nav will go here).
+import { Navbar } from '@/components/organisms/Navbar';
+
 export function Layout() {
-  return <Outlet />;
+  return (
+    <AppShell header={{ height: 56 }} padding={0}>
+      <AppShell.Header>
+        <Navbar />
+      </AppShell.Header>
+      <AppShell.Main>
+        <Container size="xl" py="xl">
+          <Outlet />
+        </Container>
+      </AppShell.Main>
+    </AppShell>
+  );
 }
