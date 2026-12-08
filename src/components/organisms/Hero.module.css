@@ -1,6 +1,6 @@
 .root {
   position: relative;
-  height: 460px;
+  height: 480px;
   overflow: hidden;
   border-radius: var(--mantine-radius-xl);
   background: linear-gradient(

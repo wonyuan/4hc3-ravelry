@@ -2,6 +2,7 @@ import { AppShell, Container } from '@mantine/core';
 import { Outlet } from 'react-router';
 
 import { Navbar } from '@/components/organisms/Navbar';
+import { PatternModal } from '@/components/organisms/PatternModal';
 
 export function Layout() {
   return (
@@ -14,6 +15,7 @@ export function Layout() {
           <Outlet />
         </Container>
       </AppShell.Main>
+      <PatternModal />
     </AppShell>
   );
 }

@@ -5,4 +5,5 @@ export const mockUser: User = {
   name: 'Amanda Lee',
   username: 'amanda.crochets',
   email: 'amanda@example.com',
+  ownedPatternIds: ['scattered-stars-blanket', 'flock-together-socks', 'small-world-beanie'],
 };

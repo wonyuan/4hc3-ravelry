@@ -1,29 +1,31 @@
-import type { ReactNode } from 'react';
-import { Paper } from '@mantine/core';
-import { IconPhoto } from '@tabler/icons-react';
+import { Image, Paper, UnstyledButton } from '@mantine/core';
 
 import classes from './FloatingCard.module.css';
 
 interface FloatingCardProps {
+  image: string;
+  alt: string;
   size: number;
   offsetX: number;
   top: number;
   rotate: number;
-  delay?: number;
-  children?: ReactNode;
+  onClick?: () => void;
 }
 
 export function FloatingCard({
+  image,
+  alt,
   size,
   offsetX,
   top,
   rotate,
-  delay = 0,
-  children,
+  onClick,
 }: FloatingCardProps) {
   return (
-    <div
+    <UnstyledButton
       className={classes.root}
+      onClick={onClick}
+      aria-label={`View ${alt}`}
       style={{
         width: size,
         height: size,
@@ -32,14 +34,9 @@ export function FloatingCard({
         transform: `rotate(${rotate}deg)`,
       }}
     >
-      <div
-        className={classes.float}
-        style={{ width: '100%', height: '100%', animationDelay: `${-delay}s` }}
-      >
-        <Paper className={classes.card} radius="lg" shadow="md">
-          {children ?? <IconPhoto size={36} stroke={1.25} />}
-        </Paper>
-      </div>
-    </div>
+      <Paper className={classes.card} radius="lg" shadow="md">
+        <Image src={image} alt={alt} w="100%" h="100%" fit="cover" />
+      </Paper>
+    </UnstyledButton>
   );
 }
