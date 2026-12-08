@@ -16,7 +16,7 @@ export function CategoryTags() {
           radius="xl"
           size="xs"
           fw={500}
-          onClick={() => navigate(paths.search(category))}
+          onClick={() => navigate(paths.browse({ category }))}
         >
           {category}
         </Button>

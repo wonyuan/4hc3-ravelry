@@ -17,7 +17,7 @@ const items: NavItem[] = [
   {
     label: 'Patterns',
     to: paths.patterns,
-    match: (p) => p.startsWith(paths.patterns) || p.startsWith(paths.search()),
+    match: (p) => p.startsWith(paths.patterns),
   },
   { label: 'Projects', to: paths.projects, match: (p) => p.startsWith(paths.projects) },
   { label: 'Community', disabled: true },

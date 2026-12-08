@@ -1,8 +1,22 @@
+interface BrowseOptions {
+  q?: string;
+  category?: string;
+}
+
+const browse = ({ q, category }: BrowseOptions = {}) => {
+  const params = new URLSearchParams();
+  if (q) params.set('q', q);
+  if (category) params.append('category', category);
+  const query = params.toString();
+  return query ? `/patterns?${query}` : '/patterns';
+};
+
 export const paths = {
   login: '/login',
   home: '/',
-  search: (query?: string) => (query ? `/search?q=${encodeURIComponent(query)}` : '/search'),
   patterns: '/patterns',
+  browse,
+  search: (q?: string) => browse({ q }),
   projects: '/projects',
   project: (projectId = ':projectId') => `/projects/${projectId}`,
 } as const;

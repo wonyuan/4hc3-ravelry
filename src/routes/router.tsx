@@ -7,8 +7,8 @@ import { Patterns } from '@/pages/Patterns';
 import { NotFound } from '@/pages/NotFound';
 import { Project } from '@/pages/Project';
 import { Projects } from '@/pages/Projects';
-import { Search } from '@/pages/Search';
 import { paths } from '@/routes/paths';
+import { RedirectToPatterns } from '@/routes/RedirectToPatterns';
 
 export const router = createBrowserRouter([
   { path: paths.login, element: <Login /> },
@@ -16,7 +16,7 @@ export const router = createBrowserRouter([
     element: <Layout />,
     children: [
       { path: paths.home, element: <Home /> },
-      { path: paths.search(), element: <Search /> },
+      { path: '/search', element: <RedirectToPatterns /> },
       { path: paths.patterns, element: <Patterns /> },
       { path: paths.projects, element: <Projects /> },
       { path: paths.project(), element: <Project /> },

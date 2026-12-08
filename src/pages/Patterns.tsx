@@ -1,15 +1,28 @@
-import { useMemo, useState } from 'react';
-import { Box, Group, MultiSelect, Pagination, Select, Stack, Title } from '@mantine/core';
+import {
+  Box,
+  Button,
+  Group,
+  MultiSelect,
+  Pagination,
+  Select,
+  Stack,
+  Text,
+  Title,
+} from '@mantine/core';
+import { useSearchParams } from 'react-router';
 
 import { SearchBar } from '@/components/molecules/SearchBar';
 import { PatternGrid } from '@/components/organisms/PatternGrid';
 import { categories } from '@/data/categories';
 import { patterns } from '@/data/patterns';
+import { matchesSearch } from '@/data/search';
+import { useMockLoading } from '@/hooks/useMockLoading';
 import type { Pattern } from '@/types/pattern';
 
 import classes from './Patterns.module.css';
 
 const PAGE_SIZE = 12;
+const DEFAULT_SORT = 'popular';
 
 const sortOptions = [
   { value: 'popular', label: 'Most popular' },
@@ -25,56 +38,72 @@ const sorters: Record<string, (a: Pattern, b: Pattern) => number> = {
   'price-desc': (a, b) => b.price - a.price,
 };
 
-const defaults = {
-  categories: [] as string[],
-  skill: null,
-  sort: 'popular',
-};
-
 export function Patterns() {
-  const [selectedCategories, setSelectedCategories] = useState(defaults.categories);
-  const [skill, setSkill] = useState<string | null>(defaults.skill);
-  const [sort, setSort] = useState(defaults.sort);
-  const [page, setPage] = useState(1);
+  const [params, setParams] = useSearchParams();
+  const query = params.get('q') ?? '';
+  const selectedCategories = params.getAll('category');
+  const skill = params.get('skill');
+  const sort = params.get('sort') ?? DEFAULT_SORT;
+  const page = Number(params.get('page') ?? 1);
 
-  const results = useMemo(
-    () =>
-      patterns
-        .filter((p) => selectedCategories.length === 0 || selectedCategories.includes(p.category))
-        .filter((p) => !skill || p.difficulty === skill)
-        .sort(sorters[sort]),
-    [selectedCategories, skill, sort],
+  const loading = useMockLoading(
+    [query, selectedCategories.join(','), skill, sort, page].join('|'),
   );
+
+  const results = patterns
+    .filter((p) => matchesSearch(p, query))
+    .filter((p) => selectedCategories.length === 0 || selectedCategories.includes(p.category))
+    .filter((p) => !skill || p.difficulty === skill)
+    .sort(sorters[sort] ?? sorters[DEFAULT_SORT]);
 
   const pageCount = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
   const pageResults = results.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
-  const changeCategories = (value: string[]) => {
-    setSelectedCategories(value);
-    setPage(1);
-  };
+  const update = (change: (next: URLSearchParams) => void) =>
+    setParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        change(next);
+        return next;
+      },
+      { replace: true },
+    );
 
-  const changeSkill = (value: string | null) => {
-    setSkill(value);
-    setPage(1);
-  };
+  const changeCategories = (value: string[]) =>
+    update((next) => {
+      next.delete('category');
+      value.forEach((c) => next.append('category', c));
+      next.delete('page');
+    });
 
-  const changeSort = (value: string | null) => {
-    setSort(value ?? defaults.sort);
-    setPage(1);
-  };
+  const changeSkill = (value: string | null) =>
+    update((next) => {
+      if (value) next.set('skill', value);
+      else next.delete('skill');
+      next.delete('page');
+    });
+
+  const changeSort = (value: string | null) =>
+    update((next) => {
+      if (value && value !== DEFAULT_SORT) next.set('sort', value);
+      else next.delete('sort');
+      next.delete('page');
+    });
 
   const changePage = (value: number) => {
-    setPage(value);
+    update((next) => {
+      if (value > 1) next.set('page', String(value));
+      else next.delete('page');
+    });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const clearFilters = () => {
-    setSelectedCategories(defaults.categories);
-    setSkill(defaults.skill);
-    setSort(defaults.sort);
-    setPage(1);
-  };
+  const clearSearch = () => update((next) => next.delete('q'));
+
+  const clearAll = () =>
+    update((next) => {
+      ['q', 'category', 'skill', 'sort', 'page'].forEach((key) => next.delete(key));
+    });
 
   return (
     <Stack gap="lg">
@@ -85,7 +114,7 @@ export function Patterns() {
 
         <Group justify="space-between" wrap="nowrap">
           <Box w={520}>
-            <SearchBar size="sm" />
+            <SearchBar key={query} size="sm" initialQuery={query} />
           </Box>
           <Group gap="sm" wrap="nowrap">
             <MultiSelect
@@ -96,6 +125,19 @@ export function Patterns() {
               clearable
               radius="xl"
               w={170}
+              renderPill={({ option }) =>
+                option.value === selectedCategories[0] ? (
+                  <Text size="sm" truncate="end" maw={96} title={selectedCategories.join(', ')}>
+                    {selectedCategories.join(', ')}
+                  </Text>
+                ) : null
+              }
+              styles={{
+                pillsList: { flexWrap: 'nowrap', overflow: 'hidden' },
+                inputField: selectedCategories.length
+                  ? { width: 0, minWidth: 0, flex: 0 }
+                  : undefined,
+              }}
             />
             <Select
               placeholder="Any skill level"
@@ -119,9 +161,25 @@ export function Patterns() {
         </Group>
       </Stack>
 
-      <PatternGrid patterns={pageResults} onClearFilters={clearFilters} />
+      {query && (
+        <Group gap="xs" mt={-8}>
+          <Text size="sm" c="dimmed">
+            Results for <b>“{query}”</b>
+          </Text>
+          <Button variant="subtle" size="compact-xs" radius="xl" onClick={clearSearch}>
+            Clear search
+          </Button>
+        </Group>
+      )}
 
-      {results.length > 0 && (
+      <PatternGrid
+        patterns={pageResults}
+        loading={loading}
+        emptyTitle={query ? `No patterns match “${query}”` : undefined}
+        onClearFilters={clearAll}
+      />
+
+      {!loading && results.length > 0 && (
         <Group justify="center" mt="md" mb="xl">
           <Pagination total={pageCount} value={page} onChange={changePage} radius="xl" withEdges />
         </Group>

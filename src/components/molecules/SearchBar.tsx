@@ -7,16 +7,16 @@ import { paths } from '@/routes/paths';
 
 interface SearchBarProps {
   size?: 'sm' | 'md';
+  initialQuery?: string;
 }
 
-export function SearchBar({ size = 'md' }: SearchBarProps) {
+export function SearchBar({ size = 'md', initialQuery = '' }: SearchBarProps) {
   const navigate = useNavigate();
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(initialQuery);
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
-    const trimmed = query.trim();
-    if (trimmed) navigate(paths.search(trimmed));
+    navigate(paths.search(query.trim()));
   };
 
   return (
