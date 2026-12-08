@@ -1,0 +1,840 @@
+[
+  {
+    "id": "scattered-stars-blanket",
+    "title": "Scattered Stars Blanket",
+    "designer": { "name": "Margot Lefèvre", "username": "margot.makes" },
+    "category": "Blankets",
+    "craft": "crochet",
+    "image": "/patterns/blanket-1.jpg",
+    "description": "A cosy cream blanket dotted with little multicoloured stars. Each square starts with a five-point star, then grows into a lacy square. A great stash-buster for leftover DK yarn.",
+    "difficulty": "Intermediate",
+    "price": 7.5,
+    "rating": 4.8,
+    "ratingCount": 312,
+    "projectCount": 1840,
+    "timeEstimate": "30–40 hours",
+    "sizes": ["Throw (110 × 140 cm)", "Baby (75 × 90 cm)"],
+    "finishedSize": "110 × 140 cm (43 × 55 in)",
+    "yarnWeight": "DK",
+    "yarn": "Cream DK cotton-blend for squares; DK scraps in 12+ colours for stars",
+    "yardage": "1,600–1,800 yd cream, about 15 yd per star",
+    "tools": "4 mm (G/6) crochet hook",
+    "gauge": "One square = 17 cm (6.75 in) after Rnd 8",
+    "notions": ["Tapestry needle", "Stitch marker", "Scissors"],
+    "techniques": ["Magic ring", "Working in the round", "Joining squares", "Picot border"],
+    "terms": [
+      {
+        "term": "MR",
+        "meaning": "Magic ring",
+        "howTo": "Wrap the yarn into a loop, work your first round into the loop, then pull the tail to close the centre tightly."
+      },
+      {
+        "term": "ch",
+        "meaning": "Chain",
+        "howTo": "Yarn over and pull through the loop on your hook."
+      },
+      {
+        "term": "sl st",
+        "meaning": "Slip stitch",
+        "howTo": "Insert hook, yarn over, and pull through both the stitch and the loop on your hook in one motion."
+      },
+      {
+        "term": "sc",
+        "meaning": "Single crochet",
+        "howTo": "Insert hook into the stitch, yarn over and pull up a loop (2 loops on hook), then yarn over and pull through both loops."
+      },
+      {
+        "term": "hdc",
+        "meaning": "Half double crochet",
+        "howTo": "Yarn over, insert hook, pull up a loop (3 loops on hook), then yarn over and pull through all 3 loops."
+      },
+      {
+        "term": "dc",
+        "meaning": "Double crochet",
+        "howTo": "Yarn over, insert hook, pull up a loop, then (yarn over, pull through 2 loops) twice."
+      },
+      {
+        "term": "inc",
+        "meaning": "Increase",
+        "howTo": "Work 2 sc into the same stitch, turning 1 stitch into 2."
+      },
+      {
+        "term": "dec",
+        "meaning": "Decrease (sc2tog)",
+        "howTo": "Pull up a loop in each of the next 2 stitches (3 loops on hook), then yarn over and pull through all 3, turning 2 stitches into 1."
+      }
+    ],
+    "sections": [
+      {
+        "id": "star",
+        "title": "Star motif (make 48)",
+        "steps": [
+          {
+            "id": "stars-1",
+            "label": "Rnd 1",
+            "text": "With a star colour, make a MR. Ch 1, work 5 sc into the ring. Pull the tail tight and sl st to the first sc. (5 sts)"
+          },
+          {
+            "id": "stars-2",
+            "label": "Rnd 2",
+            "text": "Ch 1, inc in each st around. Sl st to join. (10 sts)"
+          },
+          {
+            "id": "stars-3",
+            "label": "Rnd 3 (points)",
+            "text": "*Ch 4, sl st in 2nd ch from hook, sc in next ch, hdc in next ch, skip 1 st, sl st in next st; repeat from * 4 more times. (5 points) Fasten off."
+          }
+        ]
+      },
+      {
+        "id": "square",
+        "title": "Square background (make 48)",
+        "steps": [
+          {
+            "id": "stars-4",
+            "label": "Rnd 4",
+            "text": "Join cream in the tip of any point. *Ch 3, dc in the skipped st between points, ch 3, sc in the tip of the next point; repeat from * around. Sl st to join."
+          },
+          {
+            "id": "stars-5",
+            "label": "Rnd 5",
+            "text": "Ch 3 (counts as dc). Work 3 dc in each ch-3 space and 1 dc in each st, placing (2 dc, ch 2, 2 dc) at 4 evenly spaced corners. Sl st to join."
+          },
+          {
+            "id": "stars-6",
+            "label": "Rnds 6–8",
+            "text": "Ch 3, dc in each st around, working (2 dc, ch 2, 2 dc) in each corner space. Sl st to join. Square measures 17 cm (6.75 in). Fasten off."
+          }
+        ]
+      },
+      {
+        "id": "joining",
+        "title": "Joining",
+        "steps": [
+          {
+            "id": "stars-7",
+            "label": "Layout",
+            "text": "Lay out squares in 6 columns of 8 rows, mixing star colours so no two of the same colour touch."
+          },
+          {
+            "id": "stars-8",
+            "label": "Join",
+            "text": "With cream and right sides facing up, join squares with sl st through back loops only: first in vertical strips, then across."
+          }
+        ]
+      },
+      {
+        "id": "border",
+        "title": "Border",
+        "steps": [
+          {
+            "id": "stars-9",
+            "label": "Border Rnd 1",
+            "text": "Join cream in any corner. Ch 1, sc evenly around, working 3 sc in each corner. Sl st to join."
+          },
+          {
+            "id": "stars-10",
+            "label": "Border Rnd 2 (picot)",
+            "text": "*Sc in next 3 sts, ch 3, sl st in first ch; repeat from * around. Fasten off and weave in all ends."
+          }
+        ]
+      }
+    ],
+    "reviews": [
+      {
+        "id": "r1",
+        "author": "stitchwitch",
+        "rating": 5,
+        "date": "2026-11-02",
+        "text": "Count your sts after Rnd 2! If you have 9 instead of 10, the points come out lopsided."
+      },
+      {
+        "id": "r2",
+        "author": "hookedonyou",
+        "rating": 5,
+        "date": "2026-10-19",
+        "text": "Perfect project to pick up for 20 minutes at a time. One star per evening."
+      },
+      {
+        "id": "r3",
+        "author": "morgan.makes",
+        "rating": 4,
+        "date": "2026-09-28",
+        "text": "Joining 48 squares took a while. Join as you go if you hate seaming."
+      }
+    ]
+  },
+  {
+    "id": "little-caterpillar-sweater",
+    "title": "Little Caterpillar Sweater",
+    "designer": { "name": "Priya Nair", "username": "priya.knits" },
+    "category": "Sweaters",
+    "craft": "knitting",
+    "image": "/patterns/sweater-1.jpg",
+    "description": "A top-down raglan for little ones with contrast sleeves and a friendly caterpillar worked in intarsia across the front. Seamless, so there is almost nothing to sew up.",
+    "difficulty": "Intermediate",
+    "price": 6,
+    "rating": 4.9,
+    "ratingCount": 204,
+    "projectCount": 960,
+    "timeEstimate": "15–20 hours",
+    "sizes": ["6–12 months", "1–2 years", "2–3 years", "3–4 years"],
+    "finishedSize": "Chest 52 (56, 61, 66) cm",
+    "yarnWeight": "Worsted",
+    "yarn": "Worsted wool in navy (main), sage green (sleeves) and small amounts of red, purple, olive and brown",
+    "yardage": "220 (260, 310, 360) yd navy, 120 (140, 170, 200) yd green",
+    "tools": "4.5 mm (US 7) and 5 mm (US 8) circular needles, 40 cm; matching DPNs",
+    "gauge": "18 sts × 24 rnds = 10 cm (4 in) in stockinette on 5 mm needles",
+    "notions": ["4 stitch markers", "Scrap yarn", "Tapestry needle"],
+    "techniques": ["Top-down raglan", "Intarsia", "Knitting in the round", "Duplicate stitch"],
+    "terms": [
+      {
+        "term": "CO",
+        "meaning": "Cast on",
+        "howTo": "Put the starting stitches onto your needle."
+      },
+      {
+        "term": "k",
+        "meaning": "Knit",
+        "howTo": "Insert the right needle front to back, wrap yarn, and pull the new loop through."
+      },
+      {
+        "term": "p",
+        "meaning": "Purl",
+        "howTo": "With yarn in front, insert the right needle back to front, wrap yarn, and pull the loop through."
+      },
+      {
+        "term": "pm",
+        "meaning": "Place marker",
+        "howTo": "Slip a stitch marker onto the right needle to mark a spot."
+      },
+      {
+        "term": "sm",
+        "meaning": "Slip marker",
+        "howTo": "Move the marker from the left needle to the right needle."
+      },
+      {
+        "term": "m1l",
+        "meaning": "Make 1 left",
+        "howTo": "Lift the strand between stitches from front to back and knit it through the back loop. Adds 1 stitch leaning left."
+      },
+      {
+        "term": "m1r",
+        "meaning": "Make 1 right",
+        "howTo": "Lift the strand between stitches from back to front and knit it through the front loop. Adds 1 stitch leaning right."
+      },
+      {
+        "term": "BO",
+        "meaning": "Bind off",
+        "howTo": "Knit 2, pass the first stitch over the second; repeat to close off the edge."
+      }
+    ],
+    "sections": [
+      {
+        "id": "neck",
+        "title": "Neckband",
+        "steps": [
+          {
+            "id": "cat-1",
+            "label": "Cast on",
+            "text": "With 4.5 mm needle and navy, CO 64 (68, 72, 76) sts. Join to work in the round, being careful not to twist."
+          },
+          {
+            "id": "cat-2",
+            "label": "Rib",
+            "text": "Work k1, p1 rib for 2.5 cm (1 in). Switch to 5 mm needle."
+          }
+        ]
+      },
+      {
+        "id": "yoke",
+        "title": "Raglan yoke",
+        "steps": [
+          {
+            "id": "cat-3",
+            "label": "Set-up rnd",
+            "text": "K10 (10, 11, 11) for sleeve, pm, k22 (24, 25, 27) for front, pm, k10 (10, 11, 11) for sleeve, pm, k22 (24, 25, 27) for back, pm."
+          },
+          {
+            "id": "cat-4",
+            "label": "Increase rnd",
+            "text": "*K1, m1l, knit to 1 st before marker, m1r, k1, sm; repeat from * 3 more times. (8 sts increased) Knit 1 rnd plain. Repeat these 2 rnds 9 (10, 11, 12) more times."
+          },
+          {
+            "id": "cat-5",
+            "label": "Divide",
+            "text": "Place sleeve sts on scrap yarn. Continue on front and back sts only, casting on 4 sts at each underarm."
+          }
+        ]
+      },
+      {
+        "id": "body",
+        "title": "Body and caterpillar",
+        "steps": [
+          {
+            "id": "cat-6",
+            "label": "Body",
+            "text": "Knit 4 cm, then begin the caterpillar chart on the front, working the colours in intarsia. Knit the back plain."
+          },
+          {
+            "id": "cat-7",
+            "label": "Hem",
+            "text": "After the chart is complete, knit to 3 cm less than the desired length. Switch to 4.5 mm needle, work k1, p1 rib for 3 cm. BO loosely in rib."
+          }
+        ]
+      },
+      {
+        "id": "sleeves",
+        "title": "Sleeves (make 2)",
+        "steps": [
+          {
+            "id": "cat-8",
+            "label": "Sleeve",
+            "text": "Return sleeve sts to DPNs, join green, pick up 4 sts at underarm. Knit in the round to 3 cm less than desired length."
+          },
+          {
+            "id": "cat-9",
+            "label": "Cuff",
+            "text": "Switch to 4.5 mm, work k1, p1 rib for 3 cm. BO loosely."
+          }
+        ]
+      },
+      {
+        "id": "finishing",
+        "title": "Finishing",
+        "steps": [
+          {
+            "id": "cat-10",
+            "label": "Face",
+            "text": "Add eyes and smile in duplicate stitch. Weave in all ends and block gently."
+          }
+        ]
+      }
+    ],
+    "reviews": [
+      {
+        "id": "r1",
+        "author": "lena.loops",
+        "rating": 5,
+        "date": "2026-11-14",
+        "text": "The chart is really clear. Wind small bobbins for each colour before you start."
+      },
+      {
+        "id": "r2",
+        "author": "dadknits",
+        "rating": 5,
+        "date": "2026-10-30",
+        "text": "My first raglan and it fit perfectly. Size up if you want room to grow."
+      }
+    ]
+  },
+  {
+    "id": "hare-moon-hat",
+    "title": "Hare Moon Hat",
+    "designer": { "name": "Tomas Berg", "username": "tomas.berg" },
+    "category": "Hats",
+    "craft": "knitting",
+    "image": "/patterns/hat-1.jpg",
+    "description": "A cosy colourwork beanie with leaping hares above a band of snowflakes. Two colours only, and you never carry a colour more than 5 stitches.",
+    "difficulty": "Intermediate",
+    "price": 5,
+    "rating": 4.7,
+    "ratingCount": 158,
+    "projectCount": 720,
+    "timeEstimate": "8–10 hours",
+    "sizes": ["Child", "Adult S", "Adult L"],
+    "finishedSize": "Circumference 46 (51, 56) cm",
+    "yarnWeight": "DK",
+    "yarn": "DK wool in moss green (main) and heather purple (contrast)",
+    "yardage": "110 (130, 150) yd main, 60 (70, 80) yd contrast",
+    "tools": "3.5 mm and 4 mm (US 4 and 6) circular needles, 40 cm; 4 mm DPNs",
+    "gauge": "24 sts × 26 rnds = 10 cm (4 in) in colourwork on 4 mm needles",
+    "notions": ["Stitch marker", "Tapestry needle"],
+    "techniques": ["Stranded colourwork", "Reading charts", "Knitting in the round"],
+    "terms": [
+      {
+        "term": "CO",
+        "meaning": "Cast on",
+        "howTo": "Put the starting stitches onto your needle."
+      },
+      {
+        "term": "k",
+        "meaning": "Knit",
+        "howTo": "Insert the right needle front to back, wrap yarn, and pull the new loop through."
+      },
+      {
+        "term": "p",
+        "meaning": "Purl",
+        "howTo": "With yarn in front, insert the right needle back to front, wrap yarn, and pull the loop through."
+      },
+      {
+        "term": "MC",
+        "meaning": "Main colour",
+        "howTo": "The background colour, here moss green."
+      },
+      {
+        "term": "CC",
+        "meaning": "Contrast colour",
+        "howTo": "The pattern colour, here heather purple."
+      },
+      {
+        "term": "k2tog",
+        "meaning": "Knit 2 together",
+        "howTo": "Knit the next 2 stitches together as if they were one. Removes 1 stitch."
+      }
+    ],
+    "sections": [
+      {
+        "id": "brim",
+        "title": "Brim",
+        "steps": [
+          {
+            "id": "hare-1",
+            "label": "Cast on",
+            "text": "With 3.5 mm needle and MC, CO 112 (124, 136) sts. Pm and join to work in the round."
+          },
+          {
+            "id": "hare-2",
+            "label": "Rib",
+            "text": "Work k2, p2 rib for 4 cm (1.5 in). Switch to 4 mm needle and knit 1 rnd."
+          }
+        ]
+      },
+      {
+        "id": "colourwork",
+        "title": "Colourwork",
+        "steps": [
+          {
+            "id": "hare-3",
+            "label": "Chart A",
+            "text": "Work the 9-rnd snowflake band from Chart A, joining CC on rnd 1."
+          },
+          {
+            "id": "hare-4",
+            "label": "Chart B",
+            "text": "Knit 2 rnds in MC, then work the 18-rnd hare chart. Break CC."
+          }
+        ]
+      },
+      {
+        "id": "crown",
+        "title": "Crown",
+        "steps": [
+          {
+            "id": "hare-5",
+            "label": "Plain rnds",
+            "text": "Knit in MC until the hat measures 15 (17, 19) cm from the cast-on edge."
+          },
+          {
+            "id": "hare-6",
+            "label": "Decrease",
+            "text": "*K2tog, k6; repeat from * around. Knit 1 rnd. Repeat, working 1 fewer st between decreases each time, until 14 (16, 17) sts remain. Switch to DPNs when needed."
+          },
+          {
+            "id": "hare-7",
+            "label": "Close",
+            "text": "Break yarn, thread through the remaining sts, and pull tight. Weave in ends and block over a balloon."
+          }
+        ]
+      }
+    ],
+    "reviews": [
+      {
+        "id": "r1",
+        "author": "fern.fibre",
+        "rating": 5,
+        "date": "2026-11-20",
+        "text": "Floats stayed nice and loose when I turned the hat inside out to knit."
+      },
+      {
+        "id": "r2",
+        "author": "kai.crafts",
+        "rating": 4,
+        "date": "2026-10-03",
+        "text": "Gauge matters a lot. My first one came out tiny, so swatch in the round."
+      }
+    ]
+  },
+  {
+    "id": "small-world-beanie",
+    "title": "Small World Beanie",
+    "designer": { "name": "Ada Okafor", "username": "ada.okafor" },
+    "category": "Hats",
+    "craft": "knitting",
+    "image": "/patterns/hat-2.jpg",
+    "description": "Wear the whole world on your head. A world map in two colours, with a cream brim and a snowy pole at the crown. Variegated yarn makes the continents look hand-painted.",
+    "difficulty": "Advanced",
+    "price": 0,
+    "rating": 4.6,
+    "ratingCount": 97,
+    "projectCount": 430,
+    "timeEstimate": "10–12 hours",
+    "sizes": ["Child", "Adult"],
+    "finishedSize": "Circumference 48 (54) cm",
+    "yarnWeight": "DK",
+    "yarn": "DK superwash wool in ocean blue, variegated gold and cream",
+    "yardage": "120 (150) yd blue, 50 (60) yd gold, 40 (50) yd cream",
+    "tools": "3.5 mm and 4 mm (US 4 and 6) circular needles, 40 cm; 4 mm DPNs",
+    "gauge": "22 sts × 24 rnds = 10 cm (4 in) in colourwork on 4 mm needles",
+    "notions": ["Stitch marker", "Tapestry needle"],
+    "techniques": ["Stranded colourwork", "Long floats", "Reading charts"],
+    "terms": [
+      {
+        "term": "CO",
+        "meaning": "Cast on",
+        "howTo": "Put the starting stitches onto your needle."
+      },
+      {
+        "term": "k",
+        "meaning": "Knit",
+        "howTo": "Insert the right needle front to back, wrap yarn, and pull the new loop through."
+      },
+      {
+        "term": "MC",
+        "meaning": "Main colour",
+        "howTo": "The background colour, here ocean blue."
+      },
+      {
+        "term": "CC",
+        "meaning": "Contrast colour",
+        "howTo": "The pattern colour, here variegated gold."
+      },
+      {
+        "term": "k2tog",
+        "meaning": "Knit 2 together",
+        "howTo": "Knit the next 2 stitches together as if they were one. Removes 1 stitch."
+      },
+      {
+        "term": "float",
+        "meaning": "Float",
+        "howTo": "The strand of unused colour carried across the back. Catch it every 5 sts so it doesn't snag."
+      }
+    ],
+    "sections": [
+      {
+        "id": "brim",
+        "title": "Brim",
+        "steps": [
+          {
+            "id": "world-1",
+            "label": "Cast on",
+            "text": "With 3.5 mm needle and cream, CO 104 (120) sts. Pm and join to work in the round."
+          },
+          {
+            "id": "world-2",
+            "label": "Brim",
+            "text": "Knit 8 rnds for a rolled brim. Switch to 4 mm needle and MC."
+          }
+        ]
+      },
+      {
+        "id": "map",
+        "title": "World map",
+        "steps": [
+          {
+            "id": "world-3",
+            "label": "Map chart",
+            "text": "Work the 32-rnd map chart, joining CC on rnd 1. Catch floats longer than 5 sts."
+          }
+        ]
+      },
+      {
+        "id": "crown",
+        "title": "Crown",
+        "steps": [
+          {
+            "id": "world-4",
+            "label": "Decrease",
+            "text": "*K2tog, k11 (13); repeat from * around. Knit 1 rnd. Repeat, working 1 fewer st between decreases each time, until 16 sts remain."
+          },
+          {
+            "id": "world-5",
+            "label": "Pole",
+            "text": "Switch to cream for the final 6 rnds of decreases. Break yarn, thread through the remaining sts, and pull tight."
+          }
+        ]
+      }
+    ],
+    "reviews": [
+      {
+        "id": "r1",
+        "author": "globetrotter.knits",
+        "rating": 5,
+        "date": "2026-11-11",
+        "text": "Australia came out a bit squished but nobody noticed. So fun to knit!"
+      },
+      {
+        "id": "r2",
+        "author": "wool.and.wander",
+        "rating": 4,
+        "date": "2026-09-15",
+        "text": "Long floats over the oceans. Definitely catch them or your fingers will snag."
+      }
+    ]
+  },
+  {
+    "id": "flock-together-socks",
+    "title": "Flock Together Socks",
+    "designer": { "name": "Elin Sørensen", "username": "elin.knits" },
+    "category": "Socks",
+    "craft": "knitting",
+    "image": "/patterns/socks-1.jpg",
+    "description": "A flock of sheep wanders across a sky-blue cuff on these cuff-down socks. The colourwork is only on the leg, so the foot is relaxing plain knitting.",
+    "difficulty": "Intermediate",
+    "price": 6.5,
+    "rating": 4.9,
+    "ratingCount": 276,
+    "projectCount": 1210,
+    "timeEstimate": "20–25 hours",
+    "sizes": ["S (foot 20 cm)", "M (foot 22 cm)", "L (foot 24 cm)"],
+    "finishedSize": "Foot circumference 20 (22, 24) cm",
+    "yarnWeight": "Fingering",
+    "yarn": "Fingering sock yarn in grass green (main), sky blue, white and black",
+    "yardage": "280 (320, 360) yd green, 90 yd blue, 40 yd white, 10 yd black",
+    "tools": "2.5 mm (US 1.5) DPNs or long circular for magic loop",
+    "gauge": "32 sts × 40 rnds = 10 cm (4 in) in stockinette",
+    "notions": ["Stitch markers", "Tapestry needle"],
+    "techniques": [
+      "Cuff-down socks",
+      "Stranded colourwork",
+      "Heel flap and gusset",
+      "Kitchener stitch"
+    ],
+    "terms": [
+      {
+        "term": "k",
+        "meaning": "Knit",
+        "howTo": "Insert the right needle front to back, wrap yarn, and pull the new loop through."
+      },
+      {
+        "term": "p",
+        "meaning": "Purl",
+        "howTo": "With yarn in front, insert the right needle back to front, wrap yarn, and pull the loop through."
+      },
+      {
+        "term": "sl",
+        "meaning": "Slip",
+        "howTo": "Move a stitch to the right needle without knitting it."
+      },
+      {
+        "term": "ssk",
+        "meaning": "Slip, slip, knit",
+        "howTo": "Slip 2 sts one at a time knitwise, then knit them together through the back loops. Removes 1 stitch, leaning left."
+      },
+      {
+        "term": "k2tog",
+        "meaning": "Knit 2 together",
+        "howTo": "Knit the next 2 stitches together as if they were one. Removes 1 stitch, leaning right."
+      },
+      {
+        "term": "pu",
+        "meaning": "Pick up",
+        "howTo": "Insert the needle into the edge of the fabric and pull a loop through to make a new stitch."
+      }
+    ],
+    "sections": [
+      {
+        "id": "cuff",
+        "title": "Cuff and leg",
+        "steps": [
+          {
+            "id": "flock-1",
+            "label": "Cast on",
+            "text": "With blue, CO 64 (72, 80) sts. Join to work in the round."
+          },
+          { "id": "flock-2", "label": "Rib", "text": "Work k2, p2 rib for 4 cm (1.5 in)." },
+          {
+            "id": "flock-3",
+            "label": "Sheep chart",
+            "text": "Work the 30-rnd sheep chart, joining white, black and green as shown. Break blue, white and black."
+          }
+        ]
+      },
+      {
+        "id": "heel",
+        "title": "Heel",
+        "steps": [
+          {
+            "id": "flock-4",
+            "label": "Heel flap",
+            "text": "Work back and forth over half the sts: *sl 1, k1; repeat from * on right side rows, sl 1, purl to end on wrong side rows, for 32 (36, 40) rows."
+          },
+          {
+            "id": "flock-5",
+            "label": "Turn heel",
+            "text": "Short-row the heel cup: sl 1, k to 2 past centre, ssk, k1, turn; continue until all heel sts are worked."
+          },
+          {
+            "id": "flock-6",
+            "label": "Gusset",
+            "text": "Pu 16 (18, 20) sts along each side of the flap. Decrease 2 sts every other rnd with k2tog and ssk until 64 (72, 80) sts remain."
+          }
+        ]
+      },
+      {
+        "id": "foot",
+        "title": "Foot and toe",
+        "steps": [
+          {
+            "id": "flock-7",
+            "label": "Foot",
+            "text": "Knit plain until the foot measures 5 cm less than the total foot length."
+          },
+          {
+            "id": "flock-8",
+            "label": "Toe",
+            "text": "Decrease 4 sts every other rnd until 24 sts remain, then every rnd until 16 remain. Graft the toe closed with Kitchener stitch."
+          }
+        ]
+      }
+    ],
+    "reviews": [
+      {
+        "id": "r1",
+        "author": "sockmonster",
+        "rating": 5,
+        "date": "2026-11-25",
+        "text": "Knit the colourwork leg one size up on needles so it still fits over your heel."
+      },
+      {
+        "id": "r2",
+        "author": "baa.baa.knits",
+        "rating": 5,
+        "date": "2026-10-08",
+        "text": "My new favourite socks. Everyone at work asked about the sheep."
+      }
+    ]
+  },
+  {
+    "id": "gus-the-goose",
+    "title": "Gus the Goose (with hat & scarf)",
+    "designer": { "name": "Hana Ito", "username": "hana.ito" },
+    "category": "Amigurumi",
+    "craft": "knitting",
+    "image": "/patterns/amigurumi-1.jpg",
+    "description": "A fluffy little goose knit in mohair, plus a tiny pixie hat and scarf. Worked in the round with almost no sewing. Gus is about 20 cm tall.",
+    "difficulty": "Beginner",
+    "price": 4.5,
+    "rating": 4.9,
+    "ratingCount": 421,
+    "projectCount": 2360,
+    "timeEstimate": "6–8 hours",
+    "sizes": ["One size (20 cm tall)"],
+    "finishedSize": "20 cm (8 in) tall",
+    "yarnWeight": "Fingering",
+    "yarn": "Fingering wool held together with lace mohair in cream; scraps of orange and mint",
+    "yardage": "120 yd cream, 15 yd orange, 30 yd mint",
+    "tools": "2.75 mm (US 2) DPNs",
+    "gauge": "Not critical, but aim for a firm fabric so stuffing doesn't show",
+    "notions": [
+      "Polyester stuffing",
+      "Black embroidery thread",
+      "Tapestry needle",
+      "Stitch marker"
+    ],
+    "techniques": ["Knitting in the round", "Increasing", "Decreasing", "Stuffing"],
+    "terms": [
+      {
+        "term": "CO",
+        "meaning": "Cast on",
+        "howTo": "Put the starting stitches onto your needle."
+      },
+      {
+        "term": "k",
+        "meaning": "Knit",
+        "howTo": "Insert the right needle front to back, wrap yarn, and pull the new loop through."
+      },
+      {
+        "term": "kfb",
+        "meaning": "Knit front and back",
+        "howTo": "Knit into the front of a stitch, then without dropping it, knit into the back. Adds 1 stitch."
+      },
+      {
+        "term": "k2tog",
+        "meaning": "Knit 2 together",
+        "howTo": "Knit the next 2 stitches together as if they were one. Removes 1 stitch."
+      },
+      {
+        "term": "BO",
+        "meaning": "Bind off",
+        "howTo": "Knit 2, pass the first stitch over the second; repeat to close off the edge."
+      }
+    ],
+    "sections": [
+      {
+        "id": "body",
+        "title": "Body and head",
+        "steps": [
+          {
+            "id": "gus-1",
+            "label": "Rnds 1–2",
+            "text": "With cream, CO 8 sts and join in the round. Rnd 2: kfb in every st. (16 sts)"
+          },
+          {
+            "id": "gus-2",
+            "label": "Rnds 3–10",
+            "text": "Knit 1 rnd, then *k1, kfb; repeat from * around. Repeat these 2 rnds, adding 1 more k between increases each time, until you have 48 sts."
+          },
+          {
+            "id": "gus-3",
+            "label": "Rnds 11–30",
+            "text": "Knit 20 rnds plain. Begin stuffing as you go."
+          },
+          {
+            "id": "gus-4",
+            "label": "Neck and head",
+            "text": "*K2tog, k4; repeat from * until 16 sts remain. Knit 12 rnds for the neck, kfb around once for the head (32 sts), knit 8 rnds, then decrease to 8 sts and close."
+          }
+        ]
+      },
+      {
+        "id": "details",
+        "title": "Wings, beak and feet",
+        "steps": [
+          {
+            "id": "gus-5",
+            "label": "Wings (make 2)",
+            "text": "CO 6 sts, knit 14 rnds in the round, close the top and sew to the sides."
+          },
+          {
+            "id": "gus-6",
+            "label": "Beak and feet",
+            "text": "With orange, CO 6 sts for the beak and knit 4 rnds. For each foot, CO 8 sts and knit 6 rnds, then flatten and sew on."
+          }
+        ]
+      },
+      {
+        "id": "accessories",
+        "title": "Hat and scarf",
+        "steps": [
+          {
+            "id": "gus-7",
+            "label": "Pixie hat",
+            "text": "With mint, CO 24 sts, knit 6 rnds, then k2tog every 4th st every other rnd to a point. Add two 20 cm i-cord ties."
+          },
+          {
+            "id": "gus-8",
+            "label": "Scarf",
+            "text": "With mint, CO 6 sts and knit in garter stitch for 30 cm. BO and weave in ends. Embroider eyes with black thread."
+          }
+        ]
+      }
+    ],
+    "reviews": [
+      {
+        "id": "r1",
+        "author": "toyboxknits",
+        "rating": 5,
+        "date": "2026-11-18",
+        "text": "Made three for Christmas. Stuff the neck firmly or his head flops!"
+      },
+      {
+        "id": "r2",
+        "author": "first.timer",
+        "rating": 5,
+        "date": "2026-10-22",
+        "text": "My first toy ever and the instructions were super easy to follow."
+      }
+    ]
+  }
+]

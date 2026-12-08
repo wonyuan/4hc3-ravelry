@@ -1,0 +1,38 @@
+[
+  {
+    "id": "stars-for-nana",
+    "patternId": "scattered-stars-blanket",
+    "name": "Stars for Nana",
+    "status": "in-progress",
+    "size": "Throw (110 × 140 cm)",
+    "yarn": "Cream cotton DK + rainbow scraps",
+    "startedAt": "2026-10-12",
+    "lastWorkedAt": "2026-12-06",
+    "completedStepIds": ["stars-1", "stars-2", "stars-3", "stars-4"],
+    "notes": "On square 31 of 48. Count sts after Rnd 2!"
+  },
+  {
+    "id": "sheep-socks",
+    "patternId": "flock-together-socks",
+    "name": "Sheep socks for me",
+    "status": "in-progress",
+    "size": "M (foot 22 cm)",
+    "yarn": "Fingering sock yarn, grass green",
+    "startedAt": "2026-11-01",
+    "lastWorkedAt": "2026-11-28",
+    "completedStepIds": ["flock-1", "flock-2", "flock-3", "flock-4"],
+    "notes": "Sock 1 of 2."
+  },
+  {
+    "id": "world-beanie",
+    "patternId": "small-world-beanie",
+    "name": "World beanie for Sam",
+    "status": "finished",
+    "size": "Adult",
+    "yarn": "DK superwash, ocean blue + gold",
+    "startedAt": "2026-09-03",
+    "lastWorkedAt": "2026-09-20",
+    "completedStepIds": ["world-1", "world-2", "world-3", "world-4", "world-5"],
+    "notes": "Gave it to Sam for his birthday."
+  }
+]
