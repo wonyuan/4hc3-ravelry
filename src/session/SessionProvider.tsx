@@ -1,25 +1,24 @@
 import { useMemo, type ReactNode } from 'react';
 import { useLocalStorage } from '@mantine/hooks';
 
-import { mockUsers } from '@/data/users';
+import { mockUser } from '@/data/users';
 import { SessionContext, type Session } from '@/session/SessionContext';
 
 export function SessionProvider({ children }: { children: ReactNode }) {
-  const [userId, setUserId, removeUserId] = useLocalStorage<string | null>({
-    key: 'demo-user-id',
-    defaultValue: mockUsers[0].id,
+  const [loggedIn, setLoggedIn] = useLocalStorage<boolean>({
+    key: 'demo-logged-in',
+    defaultValue: true,
     getInitialValueInEffect: false,
   });
 
-  const session = useMemo<Session>(() => {
-    const user = mockUsers.find((u) => u.id === userId) ?? null;
-    return {
-      user,
-      isCreator: user?.role === 'creator',
-      login: setUserId,
-      logout: removeUserId,
-    };
-  }, [userId, setUserId, removeUserId]);
+  const session = useMemo<Session>(
+    () => ({
+      user: loggedIn ? mockUser : null,
+      login: () => setLoggedIn(true),
+      logout: () => setLoggedIn(false),
+    }),
+    [loggedIn, setLoggedIn],
+  );
 
   return <SessionContext.Provider value={session}>{children}</SessionContext.Provider>;
 }

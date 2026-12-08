@@ -1,1 +1,0 @@
-export { SubmitPattern } from './SubmitPattern';
