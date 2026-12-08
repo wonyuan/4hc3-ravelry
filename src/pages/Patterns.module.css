@@ -1,0 +1,21 @@
+.sticky {
+  position: sticky;
+  top: 56px;
+  z-index: 10;
+  background: var(--mantine-color-body);
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 24px;
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--mantine-color-body) 55%, transparent),
+      transparent
+    );
+    pointer-events: none;
+  }
+}

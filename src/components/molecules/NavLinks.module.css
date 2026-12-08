@@ -21,3 +21,12 @@
     }
   }
 }
+
+.link[data-disabled] {
+  color: light-dark(var(--mantine-color-gray-4), var(--mantine-color-dark-3));
+  cursor: not-allowed;
+
+  &:hover {
+    background-color: transparent;
+  }
+}

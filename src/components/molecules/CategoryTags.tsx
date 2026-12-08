@@ -21,7 +21,7 @@ export function CategoryTags() {
           {category}
         </Button>
       ))}
-      <Button variant="subtle" radius="xl" size="xs" onClick={() => navigate(paths.marketplace)}>
+      <Button variant="subtle" radius="xl" size="xs" onClick={() => navigate(paths.patterns)}>
         More
       </Button>
     </Group>
