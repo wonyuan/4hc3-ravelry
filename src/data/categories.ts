@@ -1,1 +1,1 @@
-export const categories = ['Cardigans', 'Sweaters', 'Hats', 'Amigurumi', 'Blankets', 'Socks'];
+export const categories = ['Blankets', 'Sweaters', 'Hats', 'Amigurumi', 'Cardigans', 'Socks'];

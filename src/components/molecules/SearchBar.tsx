@@ -34,7 +34,7 @@ export function SearchBar({ size = 'md', initialQuery = '' }: SearchBarProps) {
             <IconArrowRight size={16} stroke={2} />
           </ActionIcon>
         }
-        styles={{ input: { boxShadow: 'var(--mantine-shadow-sm)' } }}
+        styles={size === 'md' ? { input: { boxShadow: 'var(--mantine-shadow-sm)' } } : undefined}
       />
     </form>
   );
