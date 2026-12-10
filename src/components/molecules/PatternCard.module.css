@@ -1,11 +1,19 @@
 .card {
   cursor: pointer;
   transition:
-    transform 150ms ease,
+    border-color 150ms ease,
     box-shadow 150ms ease;
 
   @mixin hover {
-    transform: translateY(-3px);
-    box-shadow: var(--mantine-shadow-md);
+    border-color: var(--mantine-color-clay-2);
+    box-shadow:
+      0 0 0 3px var(--mantine-color-clay-0),
+      0 0 18px var(--mantine-color-clay-1);
+  }
+
+  &:focus-visible {
+    outline: none;
+    border-color: var(--mantine-color-clay-3);
+    box-shadow: 0 0 0 3px var(--mantine-color-clay-1);
   }
 }

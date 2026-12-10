@@ -69,8 +69,9 @@ function PatternDetails({ pattern, onClose }: { pattern: Pattern; onClose: () =>
 
   const needs = [`${pattern.yarn} (${pattern.yardage})`, pattern.tools, ...pattern.notions];
 
+  const existing = projects.find((p) => p.patternId === pattern.id);
+
   const startProject = () => {
-    const existing = projects.find((p) => p.patternId === pattern.id);
     navigate(paths.project(createProject(pattern.id, size)));
     notifications.show({
       title: existing ? 'Welcome back!' : 'Project started',
@@ -86,7 +87,7 @@ function PatternDetails({ pattern, onClose }: { pattern: Pattern; onClose: () =>
         <Image src={pattern.image} alt={pattern.title} h={PHOTO_HEIGHT} radius="md" fit="cover" />
         {owned ? (
           <Button fullWidth radius="xl" size="md" h={BUTTON_HEIGHT} onClick={startProject}>
-            Start project
+            {existing ? 'Continue project' : 'Start project'}
           </Button>
         ) : (
           <Button fullWidth radius="xl" size="md" h={BUTTON_HEIGHT} onClick={buyPattern}>
@@ -176,7 +177,7 @@ function PatternDetails({ pattern, onClose }: { pattern: Pattern; onClose: () =>
               </Text>
             </div>
 
-            {pattern.sizes.length > 1 && (
+            {pattern.sizes.length > 1 && !existing && (
               <Select
                 label="Size"
                 data={pattern.sizes}

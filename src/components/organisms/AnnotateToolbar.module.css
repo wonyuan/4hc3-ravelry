@@ -1,0 +1,19 @@
+.hint {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  box-shadow: var(--mantine-shadow-sm);
+}
+
+.bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--mantine-color-body) 94%, transparent);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--mantine-color-gray-2);
+}

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Button, Container, Group, Stack, Text, Transition } from '@mantine/core';
-import { useIntersection } from '@mantine/hooks';
+import { useHotkeys, useIntersection } from '@mantine/hooks';
 import { modals } from '@mantine/modals';
 import { notifications } from '@mantine/notifications';
 import {
@@ -8,10 +8,13 @@ import {
   IconArrowLeft,
   IconDeviceFloppy,
   IconMoodEmpty,
+  IconPencil,
 } from '@tabler/icons-react';
 import dayjs from 'dayjs';
 import { Link, useNavigate, useParams } from 'react-router';
 
+import { AnnotateToolbar } from '@/components/organisms/AnnotateToolbar';
+import { AnnotationLayer, type AnnotateTool } from '@/components/organisms/AnnotationLayer';
 import { PatternSteps } from '@/components/organisms/PatternSteps';
 import { ProjectAbout } from '@/components/organisms/ProjectAbout';
 import { ProjectHero } from '@/components/organisms/ProjectHero';
@@ -31,10 +34,13 @@ import {
 } from '@/data/progress';
 import { paths } from '@/routes/paths';
 import { useSession } from '@/session/useSession';
+import type { Annotations } from '@/types/project';
 
 import classes from './Project.module.css';
 
 type Dialog = 'wrong' | 'save' | 'finish' | null;
+
+const EMPTY_ANNOTATIONS: Annotations = { strokes: [], notes: [] };
 
 const today = () => dayjs().format('YYYY-MM-DD');
 
@@ -47,6 +53,10 @@ export function Project() {
   const { projects, updateProject } = useSession();
   const [dialog, setDialog] = useState<Dialog>(null);
   const { ref: heroRef, entry } = useIntersection({ threshold: 0 });
+  const [annotating, setAnnotating] = useState(false);
+  const [tool, setTool] = useState<AnnotateTool>('pen');
+  const [history, setHistory] = useState<Annotations[]>([]);
+  useHotkeys([['Escape', () => setAnnotating(false)]]);
 
   const project = projects.find((p) => p.id === projectId);
   const pattern = project && getPattern(project.patternId);
@@ -66,7 +76,26 @@ export function Project() {
   const progress = getProgress(pattern, project);
   const { steps, current, lastFinished } = progress;
   const finished = project.status === 'finished';
-  const showBar = !finished && entry !== null && !entry.isIntersecting;
+  const showBar = !finished && !annotating && entry !== null && !entry.isIntersecting;
+  const annotations = project.annotations ?? EMPTY_ANNOTATIONS;
+  const hasMarks = annotations.strokes.length + annotations.notes.length > 0;
+
+  const commitAnnotations = (next: Annotations) => {
+    setHistory((h) => [...h, annotations]);
+    updateProject(project.id, { annotations: next });
+  };
+
+  const undo = () => {
+    const previous = history.at(-1);
+    if (!previous) return;
+    setHistory((h) => h.slice(0, -1));
+    updateProject(project.id, { annotations: previous });
+  };
+
+  const startAnnotating = () => {
+    setAnnotating(true);
+    scrollToId(STEPS_TOP_ID);
+  };
 
   const setCompleted = (completedStepIds: string[]) =>
     updateProject(project.id, { completedStepIds, lastWorkedAt: today() });
@@ -133,7 +162,7 @@ export function Project() {
     .reverse();
 
   return (
-    <Stack gap={96} pb={120}>
+    <Stack gap={96} pb={annotating ? 160 : 120}>
       <Stack gap="md">
         <Button
           component={Link}
@@ -163,13 +192,33 @@ export function Project() {
 
       <ProjectReviews pattern={pattern} />
 
-      <PatternSteps
-        pattern={pattern}
-        project={project}
-        progress={progress}
-        onToggle={toggleStep}
-        onFinish={() => setDialog('finish')}
-      />
+      <div style={{ position: 'relative' }}>
+        <PatternSteps
+          pattern={pattern}
+          project={project}
+          progress={progress}
+          onToggle={toggleStep}
+          onFinish={() => setDialog('finish')}
+        />
+        <AnnotationLayer
+          annotations={annotations}
+          editing={annotating}
+          tool={tool}
+          onCommit={commitAnnotations}
+        />
+      </div>
+
+      {annotating && (
+        <AnnotateToolbar
+          tool={tool}
+          onToolChange={setTool}
+          canUndo={history.length > 0}
+          hasMarks={hasMarks}
+          onUndo={undo}
+          onClear={() => commitAnnotations(EMPTY_ANNOTATIONS)}
+          onDone={() => setAnnotating(false)}
+        />
+      )}
 
       <Transition mounted={showBar} transition="slide-down" duration={200}>
         {(style) => (
@@ -187,6 +236,15 @@ export function Project() {
                   </Text>
                 </div>
                 <Group gap="sm" wrap="nowrap">
+                  <Button
+                    variant="default"
+                    radius="xl"
+                    size="sm"
+                    leftSection={<IconPencil size={16} />}
+                    onClick={startAnnotating}
+                  >
+                    Annotate
+                  </Button>
                   <Button
                     variant="default"
                     radius="xl"

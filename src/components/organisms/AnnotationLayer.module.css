@@ -1,0 +1,58 @@
+.layer {
+  position: absolute;
+  inset: -16px;
+  pointer-events: none;
+  border-radius: var(--mantine-radius-lg);
+  z-index: 5;
+
+  &[data-editing] {
+    pointer-events: auto;
+    outline: 2px dashed var(--mantine-color-clay-3);
+    background: color-mix(in srgb, var(--mantine-color-clay-0) 35%, transparent);
+    touch-action: none;
+  }
+
+  &[data-tool='pen'],
+  &[data-tool='highlighter'] {
+    cursor: crosshair;
+  }
+
+  &[data-tool='text'] {
+    cursor: text;
+  }
+
+  &[data-tool='eraser'] {
+    cursor: cell;
+  }
+}
+
+.svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.note {
+  position: absolute;
+  min-width: 140px;
+  max-width: 260px;
+  padding: 6px 10px;
+  border-radius: var(--mantine-radius-sm);
+  background: #fff6c7;
+  box-shadow: var(--mantine-shadow-xs);
+  font-size: var(--mantine-font-size-sm);
+  line-height: 1.4;
+  white-space: pre-wrap;
+  color: var(--mantine-color-dark-6);
+}
+
+.noteInput {
+  composes: note;
+  border: 1px solid var(--mantine-color-yellow-5);
+  outline: none;
+  resize: none;
+  font-family: inherit;
+  field-sizing: content;
+}
