@@ -15,6 +15,7 @@ export const paths = {
   login: '/login',
   home: '/',
   patterns: '/patterns',
+  pattern: (patternId: string) => `/patterns?pattern=${encodeURIComponent(patternId)}`,
   browse,
   search: (q?: string) => browse({ q }),
   projects: '/projects',
