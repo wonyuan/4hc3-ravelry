@@ -1,0 +1,32 @@
+.step {
+  display: flex;
+  gap: var(--mantine-spacing-md);
+  align-items: flex-start;
+  padding: 16px 20px;
+  border-radius: var(--mantine-radius-lg);
+  scroll-margin-top: 160px;
+  transition: background-color 150ms ease;
+
+  @mixin hover {
+    background: var(--mantine-color-gray-0);
+  }
+
+  &[data-current] {
+    background: var(--mantine-color-clay-0);
+  }
+
+  &[data-done] .text {
+    flex: 1;
+    color: var(--mantine-color-dimmed);
+  }
+}
+
+.text {
+  flex: 1;
+  font-size: var(--mantine-font-size-sm);
+  line-height: 1.75;
+}
+
+.here {
+  flex-shrink: 0;
+}

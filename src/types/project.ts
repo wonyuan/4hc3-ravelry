@@ -11,4 +11,6 @@ export interface Project {
   lastWorkedAt: string;
   completedStepIds: string[];
   notes: string;
+  rating?: number;
+  photo?: string;
 }

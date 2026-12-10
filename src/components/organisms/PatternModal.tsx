@@ -19,7 +19,6 @@ import { notifications } from '@mantine/notifications';
 import { useNavigate } from 'react-router';
 
 import { getPattern } from '@/data/patterns';
-import { projects } from '@/data/projects';
 import { usePatternModal } from '@/hooks/usePatternModal';
 import { paths } from '@/routes/paths';
 import { useSession } from '@/session/useSession';
@@ -56,7 +55,7 @@ export function PatternModal() {
 
 function PatternDetails({ pattern, onClose }: { pattern: Pattern; onClose: () => void }) {
   const navigate = useNavigate();
-  const { ownedPatternIds, purchase } = useSession();
+  const { ownedPatternIds, purchase, projects, startProject: createProject } = useSession();
   const owned = ownedPatternIds.includes(pattern.id);
   const [size, setSize] = useState<string | null>(pattern.sizes[0]);
 
@@ -72,7 +71,7 @@ function PatternDetails({ pattern, onClose }: { pattern: Pattern; onClose: () =>
 
   const startProject = () => {
     const existing = projects.find((p) => p.patternId === pattern.id);
-    navigate(paths.project(existing?.id ?? pattern.id));
+    navigate(paths.project(createProject(pattern.id, size)));
     notifications.show({
       title: existing ? 'Welcome back!' : 'Project started',
       message: existing
