@@ -36,7 +36,7 @@ export function PatternSteps({
           Pattern instructions
         </Title>
         <Text size="sm" c="dimmed" mt={6}>
-          Tick the last step you finished. Tap an underlined term to see what it means.
+          Tick the last step you finished. Tap a highlighted stitch to see what it means.
         </Text>
       </div>
 

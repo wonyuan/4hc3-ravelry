@@ -25,13 +25,7 @@ import {
 } from '@/components/organisms/ProjectModals';
 import { ProjectReviews } from '@/components/organisms/ProjectReviews';
 import { getPattern } from '@/data/patterns';
-import {
-  completeThrough,
-  getProgress,
-  STEPS_TOP_ID,
-  stepAnchor,
-  type FlatStep,
-} from '@/data/progress';
+import { completeThrough, getProgress, STEPS_TOP_ID, stepAnchor } from '@/data/progress';
 import { paths } from '@/routes/paths';
 import { useSession } from '@/session/useSession';
 import type { Annotations } from '@/types/project';
@@ -124,14 +118,23 @@ export function Project() {
       },
     });
 
-  const goBackTo = (step: FlatStep) => {
-    setCompleted(completeThrough(steps, step.index));
+  const rewindTo = (index: number) => {
+    const resume = steps[index + 1];
+    setCompleted(completeThrough(steps, index));
     setDialog(null);
     notifications.show({
-      title: `Back to ${steps[step.index + 1]?.step.label ?? step.step.label}`,
-      message: `Everything after ${step.step.label} is unticked.`,
+      title: resume ? `Back to ${resume.step.label}` : 'Rewound',
+      message:
+        index >= 0
+          ? `Everything after ${steps[index].step.label} is unticked.`
+          : 'Starting over from the first step.',
     });
-    window.setTimeout(() => scrollToId(stepAnchor(step.step.id)), 200);
+    if (resume) window.setTimeout(() => scrollToId(stepAnchor(resume.step.id)), 200);
+  };
+
+  const recheckCurrent = () => {
+    setDialog(null);
+    if (current) window.setTimeout(() => scrollToId(stepAnchor(current.step.id)), 200);
   };
 
   const save = () => {
@@ -156,10 +159,7 @@ export function Project() {
     });
   };
 
-  const recent = steps
-    .filter((s) => progress.done.has(s.step.id))
-    .slice(-3)
-    .reverse();
+  const finishedSteps = steps.filter((s) => progress.done.has(s.step.id));
 
   return (
     <Stack gap={96} pb={annotating ? 160 : 120}>
@@ -273,8 +273,11 @@ export function Project() {
       <SomethingWrongModal
         opened={dialog === 'wrong'}
         onClose={() => setDialog(null)}
-        recent={recent}
-        onGoBack={goBackTo}
+        finished={finishedSteps}
+        steps={steps}
+        terms={pattern.terms}
+        onRewind={rewindTo}
+        onRecheckCurrent={recheckCurrent}
       />
       <SaveExitModal
         opened={dialog === 'save'}

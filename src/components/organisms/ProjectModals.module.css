@@ -1,0 +1,15 @@
+.choice {
+  border-color: var(--mantine-color-gray-3);
+  transition:
+    border-color 120ms ease,
+    background 120ms ease;
+
+  @mixin hover {
+    border-color: var(--mantine-color-clay-2);
+  }
+
+  &[data-checked] {
+    border-color: var(--mantine-color-clay-5);
+    background: var(--mantine-color-clay-0);
+  }
+}

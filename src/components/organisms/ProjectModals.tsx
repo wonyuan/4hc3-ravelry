@@ -1,13 +1,16 @@
 import { useState } from 'react';
 import {
+  Badge,
   Button,
   CloseButton,
   Group,
   Image,
   Modal,
   Paper,
+  Radio,
   Rating,
   Stack,
+  Stepper,
   Text,
   Textarea,
   Title,
@@ -15,7 +18,11 @@ import {
 import { Dropzone, IMAGE_MIME_TYPE } from '@mantine/dropzone';
 import { IconPhotoPlus } from '@tabler/icons-react';
 
+import { TermText } from '@/components/molecules/TermText';
 import type { FlatStep } from '@/data/progress';
+import type { Term } from '@/types/pattern';
+
+import classes from './ProjectModals.module.css';
 
 const modalProps = {
   radius: 'lg',
@@ -28,51 +35,249 @@ const modalProps = {
 interface SomethingWrongProps {
   opened: boolean;
   onClose: () => void;
-  recent: FlatStep[];
-  onGoBack: (step: FlatStep) => void;
+  /** Every finished step, in pattern order. */
+  finished: FlatStep[];
+  steps: FlatStep[];
+  terms: Term[];
+  /** Rewind so `index` is the last finished step (-1 = start over). */
+  onRewind: (index: number) => void;
+  onRecheckCurrent: () => void;
 }
 
-export function SomethingWrongModal({ opened, onClose, recent, onGoBack }: SomethingWrongProps) {
+type Problem = 'count' | 'mistake' | 'shape' | 'lost';
+
+const PROBLEMS: { value: Problem; label: string; tip: string }[] = [
+  {
+    value: 'count',
+    label: 'My stitch count is off',
+    tip: 'Count the stitches in your last round and compare with the number in brackets.',
+  },
+  {
+    value: 'mistake',
+    label: 'I spotted a mistake',
+    tip: 'Look for dropped, twisted or extra stitches as you check each step.',
+  },
+  {
+    value: 'shape',
+    label: 'The shape looks wrong',
+    tip: 'Lay your work flat. Curling or ruffling usually means a missed increase or decrease.',
+  },
+  {
+    value: 'lost',
+    label: 'I lost my place',
+    tip: 'Compare your work with each step until you find the last one you finished.',
+  },
+];
+
+const stitchCount = (text: string) => text.match(/\((\d+ (?:sts?|points?))\)/i)?.[1];
+
+export function SomethingWrongModal({ opened, onClose, ...rest }: SomethingWrongProps) {
   return (
-    <Modal opened={opened} onClose={onClose} size={560} {...modalProps}>
+    <Modal opened={opened} onClose={onClose} size={600} {...modalProps}>
+      <RewindFlow onClose={onClose} {...rest} />
+    </Modal>
+  );
+}
+
+function RewindFlow({
+  onClose,
+  finished,
+  steps,
+  terms,
+  onRewind,
+  onRecheckCurrent,
+}: Omit<SomethingWrongProps, 'opened'>) {
+  const [stage, setStage] = useState(0);
+  const [problem, setProblem] = useState<Problem>();
+  const [cursor, setCursor] = useState(0);
+  const [good, setGood] = useState<number>();
+
+  const newestFirst = [...finished].reverse();
+  const checking = newestFirst[cursor];
+  const lastIndex = finished.at(-1)?.index ?? -1;
+  const tip = PROBLEMS.find((p) => p.value === problem)?.tip;
+
+  const choose = (index: number) => {
+    setGood(index);
+    setStage(2);
+  };
+
+  const undone = good === undefined ? [] : steps.slice(good + 1, lastIndex + 1);
+  const resumeAt = good === undefined ? undefined : steps[good + 1];
+  const count = checking && stitchCount(checking.step.text);
+
+  return (
+    <>
       <Group justify="space-between" align="flex-start" wrap="nowrap">
         <Title order={2} fz={24}>
           Something’s wrong?
         </Title>
         <CloseButton onClick={onClose} aria-label="Close" />
       </Group>
-      <Text size="sm" c="dimmed" mt="xs">
-        Count your stitches and compare with the number in brackets. Then go back to the last step
-        that looked right.
+      <Text size="sm" c="dimmed" mt={4}>
+        We’ll help you find the last step that looks right and rewind to it.
       </Text>
 
-      <Text fw={700} size="sm" mt="lg" mb="xs">
-        Steps you finished recently
-      </Text>
-      <Stack gap="xs">
-        {recent.map((s) => (
-          <Paper key={s.step.id} bg="gray.0" radius="md" p="sm" pl="md">
-            <Group justify="space-between" wrap="nowrap">
-              <div>
-                <Text fw={600} size="sm">
-                  {s.step.label}
+      <Stepper active={stage} size="xs" mt="lg" mb="xl" allowNextStepsSelect={false}>
+        <Stepper.Step label="What’s wrong" />
+        <Stepper.Step label="Find the spot" />
+        <Stepper.Step label="Rewind" />
+      </Stepper>
+
+      {stage === 0 && (
+        <>
+          <Radio.Group value={problem ?? null} onChange={(v) => setProblem(v as Problem)}>
+            <Stack gap="xs">
+              {PROBLEMS.map((p) => (
+                <Radio.Card
+                  key={p.value}
+                  value={p.value}
+                  radius="md"
+                  p="md"
+                  className={classes.choice}
+                >
+                  <Group wrap="nowrap" gap="sm">
+                    <Radio.Indicator />
+                    <Text fw={600} size="sm">
+                      {p.label}
+                    </Text>
+                  </Group>
+                </Radio.Card>
+              ))}
+            </Stack>
+          </Radio.Group>
+          <Group justify="flex-end" mt="xl">
+            <Button variant="default" radius="xl" onClick={onClose}>
+              Cancel
+            </Button>
+            <Button radius="xl" disabled={!problem} onClick={() => setStage(1)}>
+              Next
+            </Button>
+          </Group>
+        </>
+      )}
+
+      {stage === 1 && (
+        <>
+          {tip && (
+            <Text size="sm" mb="md">
+              {tip}
+            </Text>
+          )}
+          {checking ? (
+            <Paper withBorder radius="lg" p="lg">
+              <Group justify="space-between" wrap="nowrap" mb={6}>
+                <Text size="xs" c="dimmed" tt="uppercase" fw={700} lts={0.4}>
+                  {checking.section.title} · {checking.step.label}
                 </Text>
                 <Text size="xs" c="dimmed">
-                  {s.section.title}
+                  {cursor === 0
+                    ? 'Your last finished step'
+                    : `${cursor} step${cursor > 1 ? 's' : ''} back`}
                 </Text>
-              </div>
-              <Button size="xs" radius="xl" variant="light" onClick={() => onGoBack(s)}>
-                Go back to {s.step.label}
-              </Button>
-            </Group>
-          </Paper>
-        ))}
-      </Stack>
+              </Group>
+              <Text size="sm" lh={1.9}>
+                <TermText text={checking.step.text} terms={terms} />
+              </Text>
+              {count && (
+                <Badge mt="sm" variant="light" radius="xl" size="lg" tt="none">
+                  You should have {count}
+                </Badge>
+              )}
+            </Paper>
+          ) : (
+            <Paper bg="gray.0" radius="lg" p="lg">
+              <Text fw={600} size="sm">
+                Nothing looks right?
+              </Text>
+              <Text size="sm" c="dimmed" mt={4}>
+                You can start the pattern over from the first step.
+              </Text>
+            </Paper>
+          )}
 
-      <Button variant="default" radius="xl" mt="lg" onClick={onClose}>
-        Cancel
-      </Button>
-    </Modal>
+          <Text fw={700} size="sm" mt="lg">
+            {checking ? 'Does your work match this step?' : 'Start over?'}
+          </Text>
+          <Group justify="space-between" mt="sm">
+            <Button
+              variant="subtle"
+              color="gray"
+              radius="xl"
+              onClick={() => (cursor === 0 ? setStage(0) : setCursor(cursor - 1))}
+            >
+              Back
+            </Button>
+            {checking ? (
+              <Group gap="xs">
+                <Button variant="default" radius="xl" onClick={() => setCursor(cursor + 1)}>
+                  No, check the step before
+                </Button>
+                <Button radius="xl" onClick={() => choose(checking.index)}>
+                  Yes, this looks right
+                </Button>
+              </Group>
+            ) : (
+              <Button radius="xl" onClick={() => choose(-1)}>
+                Start over
+              </Button>
+            )}
+          </Group>
+        </>
+      )}
+
+      {stage === 2 && good !== undefined && (
+        <>
+          {undone.length === 0 ? (
+            <Paper bg="gray.0" radius="lg" p="lg">
+              <Text fw={600}>No need to rewind</Text>
+              <Text size="sm" c="dimmed" mt={4}>
+                Everything you finished looks right, so the problem is probably in the step you’re
+                on{resumeAt ? `, ${resumeAt.step.label}` : ''}. Read it again slowly.
+              </Text>
+            </Paper>
+          ) : (
+            <Paper bg="gray.0" radius="lg" p="lg">
+              <Text fw={600}>
+                {good >= 0
+                  ? `Unravel back to the end of ${steps[good].step.label}`
+                  : 'Unravel back to the beginning'}
+              </Text>
+              <Text size="sm" c="dimmed" mt={4}>
+                We’ll untick {undone.length} step{undone.length > 1 ? 's' : ''} and you’ll pick up
+                at {resumeAt?.step.label}.
+              </Text>
+              <Group gap={6} mt="md">
+                {undone.slice(0, 6).map((s) => (
+                  <Badge key={s.step.id} variant="default" radius="xl" tt="none" fw={500}>
+                    {s.step.label}
+                  </Badge>
+                ))}
+                {undone.length > 6 && (
+                  <Text size="xs" c="dimmed">
+                    +{undone.length - 6} more
+                  </Text>
+                )}
+              </Group>
+            </Paper>
+          )}
+          <Group justify="space-between" mt="xl">
+            <Button variant="subtle" color="gray" radius="xl" onClick={() => setStage(1)}>
+              Back
+            </Button>
+            {undone.length === 0 ? (
+              <Button radius="xl" onClick={onRecheckCurrent}>
+                Go to {resumeAt?.step.label ?? 'my step'}
+              </Button>
+            ) : (
+              <Button radius="xl" onClick={() => onRewind(good)}>
+                Rewind {undone.length} step{undone.length > 1 ? 's' : ''}
+              </Button>
+            )}
+          </Group>
+        </>
+      )}
+    </>
   );
 }
 
