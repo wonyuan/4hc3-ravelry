@@ -19,4 +19,5 @@ export const paths = {
   search: (q?: string) => browse({ q }),
   projects: '/projects',
   project: (projectId = ':projectId') => `/projects/${projectId}`,
+  creator: '/creator',
 } as const;
