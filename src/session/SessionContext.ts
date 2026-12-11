@@ -1,11 +1,13 @@
 import { createContext } from 'react';
 
 import type { Project } from '@/types/project';
-import type { User } from '@/types/user';
+import type { User, UserRole } from '@/types/user';
 
 export interface Session {
   user: User | null;
-  login: () => void;
+  /** Whether the user entered as a crafter or a pattern creator. */
+  role: UserRole;
+  login: (role?: UserRole) => void;
   logout: () => void;
   ownedPatternIds: string[];
   purchase: (patternId: string) => void;

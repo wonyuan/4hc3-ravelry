@@ -8,12 +8,12 @@ import { useSession } from '@/session/useSession';
 import classes from './ProfileMenu.module.css';
 
 export function ProfileMenu() {
-  const { user, login, logout } = useSession();
+  const { user, logout } = useSession();
   const navigate = useNavigate();
 
   if (!user) {
     return (
-      <Button variant="default" size="xs" onClick={login}>
+      <Button variant="default" size="xs" onClick={() => navigate(paths.login)}>
         Log in
       </Button>
     );

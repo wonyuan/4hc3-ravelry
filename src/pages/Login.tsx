@@ -1,5 +1,263 @@
-import { Title } from '@mantine/core';
+import { useState, type FormEvent } from 'react';
+import {
+  Anchor,
+  Button,
+  Group,
+  PasswordInput,
+  SegmentedControl,
+  Stack,
+  Text,
+  TextInput,
+  Title,
+} from '@mantine/core';
+import { Navigate, useNavigate } from 'react-router';
+
+import { Logo } from '@/components/atoms/Logo';
+import { mockUser } from '@/data/users';
+import { paths } from '@/routes/paths';
+import { useSession } from '@/session/useSession';
+import type { UserRole } from '@/types/user';
+
+import classes from './Login.module.css';
+
+type Mode = 'login' | 'signup';
+
+const copy: Record<Mode, Record<UserRole, { title: string; subtitle: string }>> = {
+  login: {
+    crafter: {
+      title: 'Welcome in!',
+      subtitle: 'Pick up your projects right where you left them.',
+    },
+    creator: {
+      title: 'Welcome in!',
+      subtitle: 'Check in on your patterns and see what people are making.',
+    },
+  },
+  signup: {
+    crafter: {
+      title: 'Come on in!',
+      subtitle: 'Make an account to save patterns and track your projects.',
+    },
+    creator: {
+      title: 'Open up shop!',
+      subtitle: 'Make an account to share and sell your patterns.',
+    },
+  },
+};
+
+interface Errors {
+  name?: string;
+  email?: string;
+  password?: string;
+}
 
 export function Login() {
-  return <Title order={1}>Login</Title>;
+  const { user, login } = useSession();
+  const navigate = useNavigate();
+
+  const [mode, setMode] = useState<Mode>('login');
+  const [role, setRole] = useState<UserRole>('crafter');
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [errors, setErrors] = useState<Errors>({});
+
+  // Already logged in? Skip the login page.
+  if (user) return <Navigate to={paths.home} replace />;
+
+  const isSignup = mode === 'signup';
+  const { title, subtitle } = copy[mode][role];
+
+  const switchMode = () => {
+    setMode(isSignup ? 'login' : 'signup');
+    setErrors({});
+  };
+
+  const handleSubmit = (event: FormEvent) => {
+    event.preventDefault();
+    const trimmedEmail = email.trim().toLowerCase();
+    const next: Errors = {};
+
+    if (isSignup && !name.trim()) next.name = 'Enter your name';
+    if (!trimmedEmail) next.email = 'Enter your email';
+    else if (!/^\S+@\S+\.\S+$/.test(trimmedEmail)) next.email = 'Enter a valid email';
+    if (!password) next.password = 'Enter your password';
+    else if (isSignup && password.length < 8) next.password = 'Use at least 8 characters';
+
+    // Mock check: there's no backend, so logging in only works for the demo user
+    // (any password). Signing up always "works" and logs you in as the demo user.
+    if (!isSignup && !next.email && trimmedEmail !== mockUser.email) {
+      next.email = 'No account found with that email';
+    }
+
+    setErrors(next);
+    if (Object.keys(next).length > 0) return;
+
+    login(role);
+    navigate(paths.home);
+  };
+
+  return (
+    <div className={classes.page}>
+      <header className={classes.header}>
+          <Logo />
+      </header>
+
+      <main className={classes.canvas}>
+        <div className={classes.store}>
+          <div className={classes.roofTop} />
+          <div className={classes.roofMid} />
+          <div className={classes.roofLow} />
+
+          <div className={classes.wall}>
+            <div className={classes.menuColumn} aria-hidden>
+              <HangingSign width={106} boardClassName={classes.menuBoard}>
+                MENU
+              </HangingSign>
+            </div>
+
+            <div className={classes.front}>
+              <div className={classes.awning} />
+              <div className={classes.frontBody}>
+                <div className={classes.door} aria-hidden>
+                  <div className={classes.doorInner}>
+                    <HangingSign width={130} boardClassName={classes.openBoard}>
+                      OPEN
+                    </HangingSign>
+                  </div>
+                </div>
+
+                <section className={classes.window}>
+                  <form className={classes.form} onSubmit={handleSubmit} noValidate>
+                    <Stack gap="lg">
+                      <SegmentedControl
+                        value={role}
+                        onChange={(value) => setRole(value as UserRole)}
+                        data={[
+                          { label: 'Crafter', value: 'crafter' },
+                          { label: 'Pattern creator', value: 'creator' },
+                        ]}
+                        radius="xl"
+                        classNames={{
+                          root: classes.segRoot,
+                          indicator: classes.segIndicator,
+                          label: classes.segLabel,
+                        }}
+                        aria-label="I'm entering as"
+                        style={{ alignSelf: 'flex-start' }}
+                      />
+
+                      <Stack gap={6}>
+                        <Title order={1} fz={36} className={classes.title}>
+                          {title}
+                        </Title>
+                        <Text className={classes.subtitle}>{subtitle}</Text>
+                      </Stack>
+
+                      <Stack gap="md">
+                        {isSignup && (
+                          <TextInput
+                            variant="filled"
+                            size="lg"
+                            placeholder={role === 'creator' ? 'Name or shop name' : 'Name'}
+                            aria-label="Name"
+                            autoComplete="name"
+                            value={name}
+                            onChange={(e) => setName(e.currentTarget.value)}
+                            error={errors.name}
+                            classNames={{ input: classes.input }}
+                          />
+                        )}
+                        <TextInput
+                          variant="filled"
+                          size="lg"
+                          type="email"
+                          placeholder="Email"
+                          aria-label="Email"
+                          autoComplete="email"
+                          value={email}
+                          onChange={(e) => setEmail(e.currentTarget.value)}
+                          error={errors.email}
+                          classNames={{ input: classes.input }}
+                        />
+                        <PasswordInput
+                          variant="filled"
+                          size="lg"
+                          placeholder="Password"
+                          aria-label="Password"
+                          autoComplete={isSignup ? 'new-password' : 'current-password'}
+                          value={password}
+                          onChange={(e) => setPassword(e.currentTarget.value)}
+                          error={errors.password}
+                          classNames={{ input: classes.input }}
+                        />
+                      </Stack>
+
+                      <Group gap="lg" mt="xs">
+                        <Button
+                          type="submit"
+                          size="md"
+                          radius="xl"
+                          px={40}
+                          className={classes.submit}
+                        >
+                          {isSignup ? 'Sign up' : 'Log in'}
+                        </Button>
+                        <Text size="sm" className={classes.subtitle}>
+                          {isSignup ? 'Already have an account?' : 'New here?'}{' '}
+                          <Anchor
+                            component="button"
+                            type="button"
+                            size="sm"
+                            className={classes.link}
+                            onClick={switchMode}
+                          >
+                            {isSignup ? 'Log in' : 'Sign up'}
+                          </Anchor>
+                        </Text>
+                      </Group>
+                    </Stack>
+                  </form>
+                </section>
+              </div>
+            </div>
+          </div>
+
+          {/* Sandwich board out front: another way to switch between log in and sign up. */}
+          <button type="button" className={classes.aFrame} onClick={switchMode} tabIndex={-1}>
+            <svg viewBox="0 0 222 286" width="222" height="286" aria-hidden>
+              <polygon className={classes.aFrameSide} points="191,2 221,282 171,284" />
+              <polygon className={classes.aFrameFront} points="21,2 191,2 171,284 2,284" />
+            </svg>
+            <span className={classes.aFrameText}>
+              <span>{isSignup ? 'Been here before?' : 'First time?'}</span>
+              <strong>{isSignup ? 'Log in' : 'Sign up!'}</strong>
+            </span>
+          </button>
+        </div>
+      </main>
+    </div>
+  );
+}
+
+function HangingSign({
+  width,
+  boardClassName,
+  children,
+}: {
+  width: number;
+  boardClassName: string;
+  children: string;
+}) {
+  const mid = width / 2;
+  return (
+    <div className={classes.sign}>
+      <svg className={classes.hanger} width={width} height={48} aria-hidden>
+        <line x1={mid} y1={23} x2={4} y2={47} />
+        <line x1={mid} y1={23} x2={width - 4} y2={47} />
+        <circle cx={mid} cy={12} r={11} />
+      </svg>
+      <div className={`${classes.signBoard} ${boardClassName}`}>{children}</div>
+    </div>
+  );
 }
