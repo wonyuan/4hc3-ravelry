@@ -62,7 +62,6 @@ export function Login() {
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState<Errors>({});
 
-  // Already logged in? Skip the login page.
   if (user) return <Navigate to={paths.home} replace />;
 
   const isSignup = mode === 'signup';
@@ -158,7 +157,7 @@ export function Login() {
                         <Text className={classes.subtitle}>{subtitle}</Text>
                       </Stack>
 
-                      <Stack gap="md">
+                      <Stack gap="lg">
                         {isSignup && (
                           <TextInput
                             variant="filled"
@@ -169,7 +168,7 @@ export function Login() {
                             value={name}
                             onChange={(e) => setName(e.currentTarget.value)}
                             error={errors.name}
-                            classNames={{ input: classes.input }}
+                            classNames={{ root: classes.field, input: classes.input, error: classes.fieldError }}
                           />
                         )}
                         <TextInput
@@ -182,7 +181,7 @@ export function Login() {
                           value={email}
                           onChange={(e) => setEmail(e.currentTarget.value)}
                           error={errors.email}
-                          classNames={{ input: classes.input }}
+                          classNames={{ root: classes.field, input: classes.input, error: classes.fieldError }}
                         />
                         <PasswordInput
                           variant="filled"
@@ -193,7 +192,7 @@ export function Login() {
                           value={password}
                           onChange={(e) => setPassword(e.currentTarget.value)}
                           error={errors.password}
-                          classNames={{ input: classes.input }}
+                          classNames={{ root: classes.field, input: classes.input, error: classes.fieldError }}
                         />
                       </Stack>
 
