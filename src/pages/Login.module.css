@@ -91,6 +91,7 @@
   justify-content: center;
   align-items: center;
   padding-bottom: 60px;
+  transform: scale(0.75);
 }
 
 .front {
@@ -288,6 +289,8 @@
   background: none;
   cursor: pointer;
   font: inherit;
+  transform: scale(0.75);
+  transform-origin: bottom right;
 }
 
 .aFrame svg {

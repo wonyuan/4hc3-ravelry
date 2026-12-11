@@ -152,7 +152,7 @@ export function Login() {
                       />
 
                       <Stack gap={6}>
-                        <Title order={1} fz={36} className={classes.title}>
+                        <Title order={1} fz={30} className={classes.title}>
                           {title}
                         </Title>
                         <Text className={classes.subtitle}>{subtitle}</Text>
@@ -174,7 +174,7 @@ export function Login() {
                         )}
                         <TextInput
                           variant="filled"
-                          size="lg"
+                          size="md"
                           type="email"
                           placeholder="Email"
                           aria-label="Email"
