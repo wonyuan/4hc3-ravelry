@@ -258,9 +258,14 @@
 .menuBoard {
   width: 106px;
   height: 218px;
-  padding-top: 18px;
-  font-size: 0.8rem;
-  letter-spacing: 0.04em;
+  align-items: center;
+}
+
+.yarnStack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
 }
 
 .openBoard {

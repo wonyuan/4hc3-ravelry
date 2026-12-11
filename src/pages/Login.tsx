@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type FormEvent, type ReactNode } from 'react';
 import {
   Anchor,
   Button,
@@ -112,7 +112,11 @@ export function Login() {
           <div className={classes.wall}>
             <div className={classes.menuColumn} aria-hidden>
               <HangingSign width={106} boardClassName={classes.menuBoard}>
-                MENU
+                <div className={classes.yarnStack}>
+                  <YarnBall color="var(--mantine-color-clay-5)" />
+                  <YarnBall color="var(--mantine-color-clay-2)" />
+                  <YarnBall color="var(--mantine-color-clay-7)" />
+                </div>
               </HangingSign>
             </div>
 
@@ -247,7 +251,7 @@ function HangingSign({
 }: {
   width: number;
   boardClassName: string;
-  children: string;
+  children: ReactNode;
 }) {
   const mid = width / 2;
   return (
@@ -259,5 +263,24 @@ function HangingSign({
       </svg>
       <div className={`${classes.signBoard} ${boardClassName}`}>{children}</div>
     </div>
+  );
+}
+
+function YarnBall({ color, size = 34 }: { color: string; size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden>
+      <circle cx="20" cy="20" r="16" fill={color} stroke="var(--line)" />
+      <g
+        fill="none"
+        stroke="rgba(0, 0, 0, 0.25)"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      >
+        <path d="M8 13 C 16 18, 24 18, 32 12" />
+        <path d="M5 21 C 15 27, 27 27, 35 20" />
+        <path d="M9 30 C 17 33, 25 33, 31 29" />
+        <path d="M14 6 C 10 16, 12 28, 19 35" />
+      </g>
+    </svg>
   );
 }
