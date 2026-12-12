@@ -12,11 +12,11 @@ import '@mantine/notifications/styles.css';
 
 import { router } from '@/routes/router';
 import { SessionProvider } from '@/session/SessionProvider';
-import { theme } from '@/theme';
+import { cssVariablesResolver, theme } from '@/theme';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <MantineProvider theme={theme}>
+    <MantineProvider theme={theme} cssVariablesResolver={cssVariablesResolver}>
       <ModalsProvider>
         <Notifications />
         <SessionProvider>

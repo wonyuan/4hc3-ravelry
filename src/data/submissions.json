@@ -1,0 +1,178 @@
+[
+  {
+    "id": "sub-meadow-cardigan",
+    "fileName": "meadow-stripe-cardigan.pdf",
+    "coverImage": "meadow-stripe-cardigan-cover.jpg",
+    "description": "A relaxed, cropped cardigan with soft colour-block stripes, knit top-down in one piece.",
+    "price": 9.0,
+    "status": "under-review",
+    "submittedAt": "2026-12-01",
+    "archived": false,
+    "details": {
+      "title": "Meadow Stripe Cardigan",
+      "craft": "knitting",
+      "difficulty": "Intermediate",
+      "patternType": "Cardigan",
+      "needleSize": "5 mm (US 8)",
+      "yarnAmount": "950–1,400 yd (870–1,280 m)",
+      "yarnWeight": "Aran",
+      "yarn": "Hollowtree Aran in Moss, Oat and Butter",
+      "fiberContent": "60% wool, 40% cotton",
+      "sizes": ["XS", "S", "M", "L", "XL"],
+      "languages": ["English"]
+    }
+  },
+  {
+    "id": "sub-toadstool-coasters",
+    "fileName": "toadstool-coasters.pdf",
+    "coverImage": "toadstool-coasters-cover.jpg",
+    "description": "Quick, quirky toadstool coasters. A great beginner project for using up cotton scraps.",
+    "price": 0,
+    "status": "submitted",
+    "submittedAt": "2026-12-08",
+    "archived": false,
+    "details": {
+      "title": "Tiny Toadstool Coasters",
+      "craft": "crochet",
+      "difficulty": "Beginner",
+      "patternType": "Home decor",
+      "needleSize": "4 mm (G/6) crochet hook",
+      "yarnAmount": "60 yd (55 m) per coaster",
+      "yarnWeight": "Worsted",
+      "yarn": "Brambleworks Cotton Worsted in Tomato and Cream",
+      "fiberContent": "100% cotton",
+      "sizes": [],
+      "languages": ["English", "French"]
+    }
+  },
+  {
+    "id": "sub-hare-moon",
+    "fileName": "hare-moon-hat.pdf",
+    "coverImage": "hare-moon-hat-cover.jpg",
+    "description": "A colourwork hat with leaping hares under a full moon.",
+    "price": 6.0,
+    "status": "accepted",
+    "submittedAt": "2026-11-12",
+    "archived": false,
+    "patternId": "hare-moon-hat",
+    "details": {
+      "title": "Hare Moon Hat",
+      "craft": "knitting",
+      "difficulty": "Intermediate",
+      "patternType": "Hat",
+      "needleSize": "3.25 mm (US 3) and 3.75 mm (US 5)",
+      "yarnAmount": "220 yd (200 m) total",
+      "yarnWeight": "Fingering",
+      "yarn": "Larkspur Highland Fingering in Midnight and Moonbeam",
+      "fiberContent": "100% Highland wool",
+      "sizes": ["Child", "Adult S", "Adult L"],
+      "languages": ["English", "Swedish"]
+    }
+  },
+  {
+    "id": "sub-chunky-mittens",
+    "fileName": "chunky-rib-mittens.pdf",
+    "coverImage": "chunky-rib-mittens-cover.jpg",
+    "description": "Thick, squishy ribbed mittens that knit up in an evening.",
+    "price": 4.5,
+    "status": "rejected",
+    "submittedAt": "2026-11-20",
+    "archived": false,
+    "details": {
+      "title": "Chunky Rib Mittens",
+      "craft": "knitting",
+      "difficulty": "Beginner",
+      "patternType": "Mittens",
+      "needleSize": "6 mm (US 10)",
+      "yarnAmount": "130 yd (120 m)",
+      "yarnWeight": "Bulky",
+      "yarn": "Fernhill Chunky in Oatmeal",
+      "fiberContent": "70% wool, 30% nylon",
+      "sizes": ["S", "M", "L"],
+      "languages": ["English"]
+    },
+    "feedback": {
+      "reviewer": "Jo Marsh, pattern review team",
+      "reviewedAt": "2026-11-27",
+      "summary": "Thanks for submitting Chunky Rib Mittens! The design is lovely, but a few things need fixing before we can publish it.",
+      "issues": [
+        "The gauge is missing. Add stitches and rows per 10 cm (4 in), and say whether it is measured in rib.",
+        "In the thumb gusset, Rnd 9 gives 18 stitches but Rnd 10 starts with 16. Please check the stitch counts.",
+        "Sizes S, M and L need finished hand measurements so knitters can choose a size.",
+        "Photos of the mittens being worn would help knitters judge the fit."
+      ]
+    }
+  },
+  {
+    "id": "sub-stars-blanket",
+    "fileName": "scattered-stars-blanket.pdf",
+    "coverImage": "scattered-stars-blanket-cover.jpg",
+    "description": "A cosy cream blanket dotted with little multicoloured stars.",
+    "price": 7.5,
+    "status": "accepted",
+    "submittedAt": "2026-08-04",
+    "archived": true,
+    "patternId": "scattered-stars-blanket",
+    "details": {
+      "title": "Scattered Stars Blanket",
+      "craft": "crochet",
+      "difficulty": "Intermediate",
+      "patternType": "Blanket",
+      "needleSize": "4 mm (G/6) crochet hook",
+      "yarnAmount": "1,600–1,800 yd cream, about 15 yd per star",
+      "yarnWeight": "DK",
+      "yarn": "Cream DK cotton-blend, plus DK scraps",
+      "fiberContent": "50% cotton, 50% acrylic",
+      "sizes": ["Throw (110 × 140 cm)", "Baby (75 × 90 cm)"],
+      "languages": ["English"]
+    }
+  },
+  {
+    "id": "sub-small-world",
+    "fileName": "small-world-beanie.pdf",
+    "coverImage": "small-world-beanie-cover.jpg",
+    "description": "A colourwork beanie with a band of tiny houses and trees.",
+    "price": 5.5,
+    "status": "accepted",
+    "submittedAt": "2026-06-18",
+    "archived": true,
+    "patternId": "small-world-beanie",
+    "details": {
+      "title": "Small World Beanie",
+      "craft": "knitting",
+      "difficulty": "Intermediate",
+      "patternType": "Hat",
+      "needleSize": "3.5 mm (US 4)",
+      "yarnAmount": "250 yd (230 m)",
+      "yarnWeight": "Sport",
+      "yarn": "Hollowtree Sport in Forest and Snow",
+      "fiberContent": "100% wool",
+      "sizes": ["Child", "Adult"],
+      "languages": ["English", "Norwegian"]
+    }
+  },
+  {
+    "id": "sub-gus-goose",
+    "fileName": "gus-the-goose.pdf",
+    "coverImage": "gus-the-goose-cover.jpg",
+    "description": "A knitted goose toy with his own tiny hat and scarf.",
+    "price": 8.0,
+    "status": "accepted",
+    "submittedAt": "2026-04-02",
+    "archived": true,
+    "patternId": "gus-the-goose",
+    "details": {
+      "title": "Gus the Goose (with hat & scarf)",
+      "craft": "knitting",
+      "difficulty": "Advanced",
+      "patternType": "Toy",
+      "needleSize": "3 mm (US 2.5)",
+      "yarnAmount": "300 yd (275 m)",
+      "yarnWeight": "DK",
+      "yarn": "Fernhill DK in White, Orange and Red",
+      "fiberContent": "100% wool",
+      "sizes": [],
+      "languages": ["English", "Japanese"]
+    }
+  }
+]

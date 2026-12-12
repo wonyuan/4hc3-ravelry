@@ -1,0 +1,41 @@
+[
+  {
+    "title": "Harbour Fog Pullover",
+    "craft": "knitting",
+    "difficulty": "Intermediate",
+    "patternType": "Sweater",
+    "needleSize": "4.5 mm (US 7) and 4 mm (US 6)",
+    "yarnAmount": "1,100–1,650 yd (1,005–1,510 m)",
+    "yarnWeight": "Worsted",
+    "yarn": "Fernhill Worsted Merino, colour Sea Glass",
+    "fiberContent": "80% merino wool, 20% alpaca",
+    "sizes": ["XS", "S", "M", "L", "XL", "2XL", "3XL"],
+    "languages": ["English", "French", "German"]
+  },
+  {
+    "title": "Pip the Little Fox",
+    "craft": "crochet",
+    "difficulty": "Beginner",
+    "patternType": "Amigurumi",
+    "needleSize": "3.5 mm (E/4) crochet hook",
+    "yarnAmount": "180 yd (165 m)",
+    "yarnWeight": "DK",
+    "yarn": "Brambleworks Cotton DK in Rust, Cream and Charcoal",
+    "fiberContent": "90% cotton, 10% linen",
+    "sizes": [],
+    "languages": ["English", "Spanish"]
+  },
+  {
+    "title": "Rosewater Lace Scarf",
+    "craft": "knitting",
+    "difficulty": "Advanced",
+    "patternType": "Scarf",
+    "needleSize": "3.75 mm (US 5)",
+    "yarnAmount": "520 yd (475 m)",
+    "yarnWeight": "Fingering",
+    "yarn": "Larkspur Silk Merino Fingering, colour Blush",
+    "fiberContent": "70% wool, 20% silk, 10% cashmere",
+    "sizes": ["One size (30 × 180 cm)"],
+    "languages": ["English", "Japanese", "Dutch"]
+  }
+]
