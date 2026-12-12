@@ -1,4 +1,4 @@
-import { Title } from '@mantine/core';
+import { Text, Title } from '@mantine/core';
 
 import { FloatingCard } from '@/components/atoms/FloatingCard';
 import { CategoryTags } from '@/components/molecules/CategoryTags';
@@ -10,6 +10,9 @@ import classes from './Hero.module.css';
 
 const ARC = { radius: 600, centerY: 697, cardSize: 150 };
 const angles = [-50, -30, -10, 10, 30, 50];
+
+// post-it paper colours.
+const noteColors = ['#e5e0ca', '#dfc7b0'];
 
 const cards = angles.map((deg) => {
   const rad = (deg * Math.PI) / 180;
@@ -33,6 +36,7 @@ export function Hero() {
             key={pattern.id}
             image={pattern.image}
             alt={pattern.title}
+            color={noteColors[i % noteColors.length]}
             onClick={() => open(pattern.id)}
             {...card}
           />
@@ -40,10 +44,12 @@ export function Hero() {
       })}
 
       <div className={classes.content}>
-        <Title order={1} fz={34} lh={1.25}>
-          Discover patterns
-          <br />
-          from 600+ creators
+        <Text className={classes.title} fz={48} lh={1}>
+          Ravelry
+        </Text>
+        <Title order={1} fz={18} lh={1.25}>
+          Discover patterns from 600+ creators
+          
         </Title>
         <div className={classes.search}>
           <SearchBar />

@@ -1,4 +1,4 @@
-import { Image, Paper, UnstyledButton } from '@mantine/core';
+import { Image, Paper, Text, UnstyledButton } from '@mantine/core';
 
 import classes from './FloatingCard.module.css';
 
@@ -9,6 +9,8 @@ interface FloatingCardProps {
   offsetX: number;
   top: number;
   rotate: number;
+  /** Paper colour of the post-it note. */
+  color?: string;
   onClick?: () => void;
 }
 
@@ -19,6 +21,7 @@ export function FloatingCard({
   offsetX,
   top,
   rotate,
+  color = '#fff3b8',
   onClick,
 }: FloatingCardProps) {
   return (
@@ -34,8 +37,12 @@ export function FloatingCard({
         transform: `rotate(${rotate}deg)`,
       }}
     >
-      <Paper className={classes.card} radius="lg" shadow="md">
-        <Image src={image} alt={alt} w="100%" h="100%" fit="cover" />
+      <Paper className={classes.note} radius={0} style={{ backgroundColor: color }}>
+        <span className={classes.tape} aria-hidden />
+        <Image src={image} alt="" className={classes.photo} fit="cover" />
+        <Text className={classes.caption} size="xs" fw={600} lineClamp={1}>
+          {alt}
+        </Text>
       </Paper>
     </UnstyledButton>
   );

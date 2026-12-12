@@ -1,16 +1,69 @@
 .root {
   position: absolute;
+
+  /* Darker shadow under the corner. */
+  &::after {
+    content: '';
+    position: absolute;
+    right: 4px;
+    bottom: 6px;
+    width: 45%;
+    height: 12px;
+    z-index: -1;
+    transform: rotate(4deg);
+    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.22);
+  }
 }
 
-.card {
-  overflow: hidden;
+/* Post-it note:*/
+.note {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
   width: 100%;
   height: 100%;
-  transition: box-shadow 150ms ease;
+  padding: 10px 10px 8px;
+  border-bottom-right-radius: 18px 6px;
+  box-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.08),
+    0 6px 12px -4px rgba(0, 0, 0, 0.18);
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease;
 
-  &:hover {
+  .root:hover & {
+    transform: translateY(-4px) scale(1.03);
     box-shadow:
-      0 0 0 3px var(--mantine-color-clay-2),
-      0 0 22px var(--mantine-color-clay-2);
+      0 1px 1px rgba(0, 0, 0, 0.08),
+      0 14px 22px -6px rgba(0, 0, 0, 0.25);
   }
+}
+
+/* Strip of translucent tape holding the note up. */
+.tape {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 56px;
+  height: 18px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(255, 255, 255, 0.55);
+  border-left: 1px dashed rgba(0, 0, 0, 0.06);
+  border-right: 1px dashed rgba(0, 0, 0, 0.06);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  z-index: 1;
+}
+
+.photo {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  border-radius: 2px;
+}
+
+.caption {
+  color: rgba(0, 0, 0, 0.7);
+  text-align: center;
+  line-height: 1.2;
 }
