@@ -1,18 +1,26 @@
 import { Button, Group } from '@mantine/core';
 import { useNavigate } from 'react-router';
 
+import { TextLink } from '@/components/atoms/TextLink';
 import { categories } from '@/data/categories';
 import { paths } from '@/routes/paths';
 
-export function CategoryTags() {
+interface CategoryTagsProps {
+  /** Chip colours, cycled in order. */
+  colors?: string[];
+}
+
+export function CategoryTags({ colors }: CategoryTagsProps) {
   const navigate = useNavigate();
 
   return (
     <Group gap={6} justify="space-between" wrap="nowrap">
-      {categories.map((category) => (
+      {categories.map((category, i) => (
         <Button
           key={category}
-          variant="default"
+          variant={colors ? 'filled' : 'default'}
+          color={colors?.[i % colors.length]}
+          autoContrast
           radius="xl"
           size="xs"
           fw={500}
@@ -21,9 +29,7 @@ export function CategoryTags() {
           {category}
         </Button>
       ))}
-      <Button variant="subtle" radius="xl" size="xs" onClick={() => navigate(paths.patterns)}>
-        More
-      </Button>
+      <TextLink to={paths.patterns}>More</TextLink>
     </Group>
   );
 }

@@ -1,15 +1,27 @@
 import type { ReactNode } from 'react';
-import { Anchor, Button, Group, Stack, Title } from '@mantine/core';
-import { Link } from 'react-router';
+import { Group, SimpleGrid, Stack, Title } from '@mantine/core';
 
+import { TextLink } from '@/components/atoms/TextLink';
+import { CategoryCard } from '@/components/molecules/CategoryCard';
 import { ResumeProjectCard } from '@/components/molecules/ResumeProjectCard';
 import { Hero } from '@/components/organisms/Hero';
 import { PatternGrid } from '@/components/organisms/PatternGrid';
+import { categories } from '@/data/categories';
 import { getPattern, patterns } from '@/data/patterns';
 import { paths } from '@/routes/paths';
 import { useSession } from '@/session/useSession';
 
 const trending = [...patterns].sort((a, b) => b.projectCount - a.projectCount).slice(0, 4);
+
+// category cards.
+const categorySample = categories
+  .flatMap((name) => {
+    const cover = patterns
+      .filter((p) => p.category === name)
+      .sort((a, b) => b.projectCount - a.projectCount)[0];
+    return cover ? [{ name, image: cover.image }] : [];
+  })
+  .slice(0, 4);
 
 function Section({
   title,
@@ -61,24 +73,26 @@ export function Home() {
 
       {resume?.pattern && (
         <Section
-          title="Pick up where you left off"
-          link={
-            <Anchor component={Link} to={paths.projects} size="sm">
-              All projects
-            </Anchor>
-          }
+          title="Pick up where you left off ~"
+          link={<TextLink to={paths.projects}>My projects</TextLink>}
         >
           <ResumeProjectCard project={resume.project} pattern={resume.pattern} />
         </Section>
       )}
 
-      <Section title="Trending">
+      <Section
+        title="Browse by category"
+        link={<TextLink to={paths.patterns}>All patterns</TextLink>}
+      >
+        <SimpleGrid cols={4} spacing="lg">
+          {categorySample.map((c) => (
+            <CategoryCard key={c.name} name={c.name} image={c.image} />
+          ))}
+        </SimpleGrid>
+      </Section>
+
+      <Section title="Trending now">
         <PatternGrid patterns={trending} />
-        <Group justify="flex-end">
-          <Button component={Link} to={paths.patterns} variant="default" radius="xl">
-            See more
-          </Button>
-        </Group>
       </Section>
 
       <Section title="For you" mt={-16}>

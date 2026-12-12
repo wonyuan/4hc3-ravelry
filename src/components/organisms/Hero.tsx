@@ -11,8 +11,9 @@ import classes from './Hero.module.css';
 const ARC = { radius: 600, centerY: 697, cardSize: 150 };
 const angles = [-50, -30, -10, 10, 30, 50];
 
-// post-it paper colours.
+// colours
 const noteColors = ['#e5e0ca', '#dfc7b0'];
+const categoryColors = ['#a2b8995f', '#dfc7b0'];
 
 const cards = angles.map((deg) => {
   const rad = (deg * Math.PI) / 180;
@@ -49,11 +50,10 @@ export function Hero() {
         </Text>
         <Title order={1} fz={18} lh={1.25}>
           Discover patterns from 600+ creators
-          
         </Title>
         <div className={classes.search}>
           <SearchBar />
-          <CategoryTags />
+          <CategoryTags colors={categoryColors} />
         </div>
       </div>
     </section>

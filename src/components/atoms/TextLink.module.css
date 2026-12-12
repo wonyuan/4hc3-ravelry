@@ -1,0 +1,12 @@
+/* darker and thicker underline on hover. */
+.link {
+  text-underline-offset: 3px;
+  transition:
+    color 150ms ease,
+    text-decoration-thickness 150ms ease;
+
+  @mixin hover {
+    color: var(--mantine-color-clay-8);
+    text-decoration-thickness: 2px;
+  }
+}

@@ -1,0 +1,17 @@
+.card {
+  overflow: hidden;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+
+  @mixin hover {
+    border-color: var(--mantine-color-clay-2);
+    box-shadow:
+      0 0 0 3px var(--mantine-color-clay-0),
+      0 0 18px var(--mantine-color-clay-1);
+  }
+}
+
+.photo {
+  aspect-ratio: 16 / 9;
+}
