@@ -10,10 +10,9 @@ import {
   TextInput,
   Title,
 } from '@mantine/core';
-import { Navigate, useNavigate } from 'react-router';
+import { Navigate } from 'react-router';
 
 import { Logo } from '@/components/atoms/Logo';
-import { mockUser } from '@/data/users';
 import { paths } from '@/routes/paths';
 import { useSession } from '@/session/useSession';
 import type { UserRole } from '@/types/user';
@@ -45,61 +44,34 @@ const copy: Record<Mode, Record<UserRole, { title: string; subtitle: string }>> 
   },
 };
 
-interface Errors {
-  name?: string;
-  email?: string;
-  password?: string;
-}
-
 export function Login() {
-  const { user, login } = useSession();
-  const navigate = useNavigate();
+  const { user, role: sessionRole, login } = useSession();
 
   const [mode, setMode] = useState<Mode>('login');
   const [role, setRole] = useState<UserRole>('crafter');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [errors, setErrors] = useState<Errors>({});
 
-  if (user) return <Navigate to={paths.home} replace />;
+  if (user) return <Navigate to={sessionRole === 'creator' ? paths.creator : paths.home} replace />;
 
   const isSignup = mode === 'signup';
   const { title, subtitle } = copy[mode][role];
 
   const switchMode = () => {
     setMode(isSignup ? 'login' : 'signup');
-    setErrors({});
   };
 
+  // Prototype: no real accounts. Any input (or none) logs you in as the demo user.
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
-    const trimmedEmail = email.trim().toLowerCase();
-    const next: Errors = {};
-
-    if (isSignup && !name.trim()) next.name = 'Enter your name';
-    if (!trimmedEmail) next.email = 'Enter your email';
-    else if (!/^\S+@\S+\.\S+$/.test(trimmedEmail)) next.email = 'Enter a valid email';
-    if (!password) next.password = 'Enter your password';
-    else if (isSignup && password.length < 8) next.password = 'Use at least 8 characters';
-
-    // Mock check: there's no backend, so logging in only works for the demo user
-    // (any password). Signing up always "works" and logs you in as the demo user.
-    if (!isSignup && !next.email && trimmedEmail !== mockUser.email) {
-      next.email = 'No account found with that email';
-    }
-
-    setErrors(next);
-    if (Object.keys(next).length > 0) return;
-
     login(role);
-    navigate(paths.home);
   };
 
   return (
     <div className={classes.page}>
       <header className={classes.header}>
-          <Logo />
+        <Logo />
       </header>
 
       <main className={classes.canvas}>
@@ -167,8 +139,11 @@ export function Login() {
                             autoComplete="name"
                             value={name}
                             onChange={(e) => setName(e.currentTarget.value)}
-                            error={errors.name}
-                            classNames={{ root: classes.field, input: classes.input, error: classes.fieldError }}
+                            classNames={{
+                              root: classes.field,
+                              input: classes.input,
+                              error: classes.fieldError,
+                            }}
                           />
                         )}
                         <TextInput
@@ -180,8 +155,11 @@ export function Login() {
                           autoComplete="email"
                           value={email}
                           onChange={(e) => setEmail(e.currentTarget.value)}
-                          error={errors.email}
-                          classNames={{ root: classes.field, input: classes.input, error: classes.fieldError }}
+                          classNames={{
+                            root: classes.field,
+                            input: classes.input,
+                            error: classes.fieldError,
+                          }}
                         />
                         <PasswordInput
                           variant="filled"
@@ -191,8 +169,11 @@ export function Login() {
                           autoComplete={isSignup ? 'new-password' : 'current-password'}
                           value={password}
                           onChange={(e) => setPassword(e.currentTarget.value)}
-                          error={errors.password}
-                          classNames={{ root: classes.field, input: classes.input, error: classes.fieldError }}
+                          classNames={{
+                            root: classes.field,
+                            input: classes.input,
+                            error: classes.fieldError,
+                          }}
                         />
                       </Stack>
 
@@ -269,12 +250,7 @@ function YarnBall({ color, size = 34 }: { color: string; size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden>
       <circle cx="20" cy="20" r="16" fill={color} stroke="var(--line)" />
-      <g
-        fill="none"
-        stroke="rgba(0, 0, 0, 0.25)"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      >
+      <g fill="none" stroke="rgba(0, 0, 0, 0.25)" strokeWidth="1.5" strokeLinecap="round">
         <path d="M8 13 C 16 18, 24 18, 32 12" />
         <path d="M5 21 C 15 27, 27 27, 35 20" />
         <path d="M9 30 C 17 33, 25 33, 31 29" />
