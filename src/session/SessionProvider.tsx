@@ -7,6 +7,7 @@ import { projects as seedProjects } from '@/data/projects';
 import { mockUser } from '@/data/users';
 import { SessionContext, type Session } from '@/session/SessionContext';
 import type { Project } from '@/types/project';
+import type { UserRole } from '@/types/user';
 
 const today = () => dayjs().format('YYYY-MM-DD');
 
@@ -16,13 +17,22 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     defaultValue: true,
     getInitialValueInEffect: false,
   });
+  const [role, setRole] = useLocalStorage<UserRole>({
+    key: 'demo-role',
+    defaultValue: 'crafter',
+    getInitialValueInEffect: false,
+  });
   const [ownedPatternIds, setOwnedPatternIds] = useState(mockUser.ownedPatternIds);
   const [projects, setProjects] = useState<Project[]>(seedProjects);
 
   const session = useMemo<Session>(
     () => ({
       user: loggedIn ? mockUser : null,
-      login: () => setLoggedIn(true),
+      role,
+      login: (nextRole = 'crafter') => {
+        setRole(nextRole);
+        setLoggedIn(true);
+      },
       logout: () => setLoggedIn(false),
       ownedPatternIds,
       purchase: (patternId) =>
@@ -50,7 +60,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         return project.id;
       },
     }),
-    [loggedIn, setLoggedIn, ownedPatternIds, projects],
+    [loggedIn, setLoggedIn, role, setRole, ownedPatternIds, projects],
   );
 
   return <SessionContext.Provider value={session}>{children}</SessionContext.Provider>;

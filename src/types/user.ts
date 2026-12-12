@@ -6,3 +6,5 @@ export interface User {
   avatarUrl?: string;
   ownedPatternIds: string[];
 }
+
+export type UserRole = 'crafter' | 'creator';

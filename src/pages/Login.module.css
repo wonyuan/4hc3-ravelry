@@ -1,0 +1,404 @@
+.page {
+  /* Colours come from the app theme's "clay" palette (src/theme/index.ts). */
+  --line: var(--mantine-color-clay-9);
+  --ink: #4a3d3b;
+  --ink-soft: #8a7d7b;
+  --fill: var(--mantine-color-clay-0);
+  --accent: var(--mantine-color-clay-6);
+  --accent-dark: var(--mantine-color-clay-8);
+
+  --roof: var(--mantine-color-clay-6);
+  --roof-trim: var(--mantine-color-clay-4);
+  --wall: var(--mantine-color-clay-1);
+  --frame: var(--mantine-color-clay-2);
+  --door: var(--mantine-color-clay-7);
+  --door-panel: var(--mantine-color-clay-5);
+  --glass: #fffdfb;
+  --radius: 10px;
+
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--mantine-color-gray-1);
+}
+
+.header {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  padding: 0 2.5rem;
+}
+
+.canvas {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 2rem 1rem;
+  padding: 2rem;
+  /* background: var(--mantine-color-white); */
+}
+
+.store {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  padding-bottom: 50px;
+}
+
+.roofTop,
+.roofMid,
+.roofLow {
+  border: 1px solid var(--line);
+}
+
+.roofTop {
+  background: var(--roof-trim);
+  height: 26px;
+  margin: 0 4%;
+  border-bottom: none;
+}
+
+.roofMid {
+  background: var(--roof);
+  height: 52px;
+}
+
+.roofLow {
+  background: var(--roof-trim);
+  height: 44px;
+  margin: 0 0.75%;
+  border-top: none;
+}
+
+.wall {
+  display: flex;
+  margin: 0 2.5%;
+  padding-top: 40px;
+  background: var(--wall);
+  border: 1px solid var(--line);
+  border-top: none;
+}
+
+.menuColumn {
+  width: 120px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-bottom: 60px;
+  transform: scale(0.75);
+}
+
+.front {
+  flex: 1;
+  margin-right: 10%;
+  display: flex;
+  flex-direction: column;
+}
+
+.awning {
+  /* striped awning */
+  background: repeating-linear-gradient(
+    90deg,
+    var(--roof) 0 40px,
+    var(--mantine-color-white) 40px 80px
+  );
+  height: 26px;
+  margin: 0 -12px;
+  border: 1px solid var(--line);
+}
+
+.frontBody {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 35px;
+  padding: 18px 18px 0;
+  background: var(--frame);
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+}
+
+.door {
+  width: 190px;
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  margin-bottom: 8px;
+  padding: 8px;
+  background: var(--door);
+  border: 1px solid var(--line);
+}
+
+.doorInner {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding-top: 80px;
+  min-height: 380px;
+  background: var(--door-panel);
+  border: 1px solid var(--line);
+}
+
+.window {
+  flex: 1;
+  min-width: 0;
+  min-height: 475px;
+  margin-bottom: 60px;
+  padding: 2.25rem 2.5rem;
+  border: 1px solid var(--line);
+  background: var(--glass);
+  box-shadow: inset 0 0 0 6px var(--mantine-color-white);
+}
+
+.form {
+  max-width: 460px;
+}
+
+.title {
+  color: var(--ink);
+}
+
+.subtitle {
+  color: var(--ink-soft);
+}
+
+.input {
+  background: var(--fill);
+  border: 1px solid transparent;
+  color: var(--ink);
+}
+
+.input::placeholder,
+.input input::placeholder {
+  color: var(--ink-soft);
+}
+
+.input:focus,
+.input:focus-within {
+  border-color: var(--accent);
+}
+
+.input[data-error] {
+  border-color: var(--mantine-color-error);
+}
+
+.submit {
+  --button-bg: var(--accent);
+  --button-hover: var(--accent-dark);
+}
+
+.link {
+  color: var(--accent-dark);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.link:hover {
+  color: var(--line);
+}
+
+.segRoot {
+  background: var(--fill);
+  border: 1px solid var(--frame);
+}
+
+.segIndicator {
+  background: var(--accent);
+  box-shadow: none;
+}
+
+.segLabel {
+  color: var(--ink-soft);
+}
+
+.segLabel:hover {
+  color: var(--ink);
+}
+
+.segLabel[data-active],
+.segLabel[data-active]:hover {
+  color: var(--mantine-color-white);
+}
+
+.sign {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hanger {
+  display: block;
+  margin-bottom: -1px;
+  stroke: var(--line);
+  stroke-width: 1;
+  fill: none;
+}
+
+.hanger circle {
+  fill: var(--mantine-color-clay-3);
+}
+
+.signBoard {
+  display: flex;
+  justify-content: center;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--mantine-color-white);
+}
+
+.menuBoard {
+  width: 106px;
+  height: 180px;
+  align-items: center;
+}
+
+.yarnStack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.openBoard {
+  width: 130px;
+  height: 50px;
+  align-items: center;
+  font-size: 1.35rem;
+}
+
+.aFrame {
+  position: absolute;
+  right: -1.5%;
+  bottom: 0;
+  width: 222px;
+  height: 286px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  transform: scale(0.75);
+  transform-origin: bottom right;
+}
+
+.aFrame svg {
+  position: absolute;
+  inset: 0;
+  stroke: var(--line);
+  stroke-width: 1;
+  fill: var(--mantine-color-white);
+}
+
+.aFrame svg .aFrameSide {
+  fill: var(--mantine-color-clay-3);
+}
+
+.aFrame svg .aFrameFront {
+  fill: var(--glass);
+}
+
+.aFrameText {
+  position: absolute;
+  top: 34%;
+  left: 14px;
+  width: 162px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+.aFrameText strong {
+  font-size: 1.3rem;
+  color: var(--accent-dark);
+}
+
+.aFrame:hover .aFrameText strong,
+.aFrame:focus-visible .aFrameText strong {
+  text-decoration: underline;
+}
+
+/* Smaller screens */
+
+@media (max-width: 1100px) {
+  .menuColumn,
+  .door,
+  .aFrame {
+    display: none;
+  }
+
+  .wall {
+    padding: 60px 2rem 0;
+  }
+
+  .front {
+    margin-right: 0;
+  }
+
+  .store {
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .canvas {
+    margin: 0;
+    padding: 1.5rem 1rem;
+  }
+
+  .header {
+    padding: 0 1rem;
+  }
+
+  .wall {
+    padding: 40px 0.75rem 0;
+  }
+
+  .frontBody {
+    padding: 12px 12px 0;
+  }
+
+  .window {
+    margin-bottom: 40px;
+    padding: 2rem 1.25rem;
+  }
+}
+
+.roofMid,
+.awning,
+.door,
+.doorInner,
+.window,
+.signBoard {
+  border-radius: var(--radius);
+}
+
+.roofTop {
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.roofLow,
+.wall {
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.aFrame svg {
+  stroke-linejoin: round;
+}
+
+.field {
+  position: relative;
+}
+
+.fieldError {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 2px;
+  font-size: 12px;
+}
