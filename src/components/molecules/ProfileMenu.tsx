@@ -23,8 +23,15 @@ export function ProfileMenu() {
     <Menu position="bottom-end" width={240} shadow="md" withinPortal>
       <Menu.Target>
         <UnstyledButton className={classes.trigger} aria-label="Open profile menu">
-          <Group gap={8} wrap="nowrap">
-            <Avatar name={user.name} color="initials" radius="xl" size={28} />
+          <Group gap={6} wrap="nowrap">
+            <Avatar
+              src="/profile_pic.svg"
+              styles={{ image: { objectFit: 'contain', transform: 'scale(0.8)' } }}
+              name={user.name}
+              color="initials"
+              radius="xl"
+              size={35}
+            />
             <Text size="sm" fw={500}>
               {user.name.split(' ')[0]}
             </Text>
@@ -35,7 +42,14 @@ export function ProfileMenu() {
 
       <Menu.Dropdown>
         <Group gap="sm" p="sm" wrap="nowrap">
-          <Avatar name={user.name} color="initials" radius="xl" />
+          <Avatar
+            src="/profile_pic.svg"
+            styles={{ image: { objectFit: 'contain', transform: 'scale(0.8)' } }}
+            name={user.name}
+            color="initials"
+            radius="xl"
+            size={48}
+          />
           <div style={{ minWidth: 0 }}>
             <Text fw={700} size="sm" truncate>
               {user.name}
